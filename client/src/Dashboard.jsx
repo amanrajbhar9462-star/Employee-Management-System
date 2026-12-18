@@ -1,0 +1,65 @@
+import { Building2, UserCheck, UserMinus, Users } from "lucide-react";
+import { useEffect, useState } from "react";
+import "./Dashboard.css";
+const Dashboard = ({ setActivePage }) => {
+  const [employees, setEmployees] = useState([]);
+
+  useEffect(() => {
+    fetch("http://localhost:5000/api/employees")
+      .then((res) => res.json())
+      .then((data) => setEmployees(data))
+      .catch((err) => console.log(err));
+  }, []);
+
+  const activeEmployees = employees.filter((emp) => emp.status === "Active");
+
+  const inactiveEmployees = employees.filter(
+    (emp) => emp.status === "Inactive",
+  );
+
+  const totalDepartments = new Set(employees.map((emp) => emp.department));
+  return (
+    <div className="dashboard">
+      <div className="welcome">
+        <h1>Dashboard</h1>
+        <p>Welcome back, Rohit ! Here's what's happening today.</p>
+      </div>
+
+      <div className="stats-container">
+        <div
+          className="stat-card"
+          onClick={() => setActivePage("AllEmployees")}
+        >
+          <Users size={30} />
+          <h3>Total Employees</h3>
+          <p>{employees.length}</p>
+        </div>
+
+        <div
+          className="stat-card"
+          onClick={() => setActivePage("ActiveEmployees")}
+        >
+          <UserCheck size={30} />
+          <h3>Active Employees</h3>
+          <p>{activeEmployees.length}</p>
+        </div>
+
+        <div
+          className="stat-card"
+          onClick={() => setActivePage("InactiveEmployees")}
+        >
+          <UserMinus size={30} />
+          <h3>Inactive Employees</h3>
+          <p>{inactiveEmployees.length}</p>
+        </div>
+        <div className="stat-card" onClick={() => setActivePage("Departments")}>
+          <Building2 size={30} />
+          <h3>Total Departments</h3>
+          <p>{totalDepartments.size}</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Dashboard;

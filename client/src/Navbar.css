@@ -1,0 +1,99 @@
+.navbar {
+  display: flex;
+  width: 80%;
+  background-color: black;
+  margin-left: 20%;
+  align-items: center;
+  padding: 10px 0px;
+}
+
+.search-box {
+  display: flex;
+  background-color: #f4f6fa;
+  padding: 12px 18px;
+  border-radius: 8px;
+  width: 75%;
+  margin-left: 10px;
+}
+
+.search-box input {
+  flex: 5;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+}
+
+.navbar-right {
+  padding-left: 50px;
+}
+
+@media (max-width: 480px) {
+  .navbar-right {
+    padding-left: 5px;
+  }
+}
+
+.search-box button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.3s;
+}
+
+.search-box button:hover {
+  background: #1d4ed8;
+}
+.search-box {
+  position: relative;
+}
+
+.suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: white;
+  color: black;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+.suggestion-item {
+  padding: 10px;
+  cursor: pointer;
+}
+
+.suggestion-item:hover {
+  background-color: #e8e8e8;
+}
+
+.search-employee-card {
+  position: relative;
+  /* margin: 15px 20px; */
+  width: 70%;
+  margin-left: 20%;
+  padding: 20px;
+  background: white;
+  color: black;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+  z-index: 100;
+}
+
+.search-employee-card h3 {
+  margin-bottom: 12px;
+  color: #2864d8;
+}
+
+.search-employee-card p {
+  margin: 8px 0;
+  font-size: 14px;
+}

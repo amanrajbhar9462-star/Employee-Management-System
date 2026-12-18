@@ -1,0 +1,112 @@
+import { Bell } from "lucide-react";
+import { useEffect, useState } from "react";
+import "./Navbar.css";
+
+const Navbar = ({ onSearch }) => {
+  const [search, setSearch] = useState("");
+  const [employees, setEmployees] = useState([]);
+  const [suggestions, setSuggestions] = useState([]);
+  const [selectedEmployee, setSelectedEmployee] = useState(null);
+
+  // Employees fetch karna
+  useEffect(() => {
+    fetch("http://localhost:5000/api/employees")
+      .then((res) => res.json())
+      .then((data) => setEmployees(data))
+      .catch((err) => console.log(err));
+  }, []);
+
+  // Search input change karna
+  const handleChange = (e) => {
+    const value = e.target.value;
+
+    setSearch(value);
+    setSelectedEmployee(null);
+
+    if (value.trim() === "") {
+      setSuggestions([]);
+      onSearch("");
+      return;
+    }
+
+    const filtered = employees.filter((emp) =>
+      emp.name.toLowerCase().startsWith(value.toLowerCase()),
+    );
+
+    setSuggestions(filtered);
+  };
+
+  // Suggestion select karna
+  // const handleSelect = (employee) => {
+  //   setSearch(employee.name);
+  //   setSuggestions([]);
+  //   setSelectedEmployee(employee);
+  //   onSearch(employee.name);
+  // };
+  const handleSelect = (employee) => {
+    setSearch(employee.name);
+    setSuggestions([]);
+    setSelectedEmployee(null);
+  };
+
+  // const handleSearch = () => {
+  //   onSearch(search);
+  //   setSuggestions([]);
+  // };
+  const handleSearch = () => {
+    const found = employees.find(
+      (emp) => emp.name.toLowerCase() === search.trim().toLowerCase(),
+    );
+
+    setSelectedEmployee(found || null);
+    onSearch(search);
+    setSuggestions([]);
+  };
+
+  return (
+    <>
+      <header className="navbar">
+        <div className="search-box">
+          <input
+            type="text"
+            placeholder="Search employee..."
+            value={search}
+            onChange={handleChange}
+          />
+
+          <button onClick={handleSearch}>Search</button>
+
+          {suggestions.length > 0 && (
+            <div className="suggestions">
+              {suggestions.map((employee) => (
+                <div
+                  key={employee.id}
+                  className="suggestion-item"
+                  onClick={() => handleSelect(employee)}
+                >
+                  {employee.name}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="navbar-right">
+          <Bell size={22} color="blue" />
+        </div>
+      </header>
+      {selectedEmployee && (
+        <div className="search-employee-card">
+          <h3>{selectedEmployee.name}</h3>
+          <p>Email: {selectedEmployee.email}</p>
+          <p>Department: {selectedEmployee.department}</p>
+          <p>Salary: ₹{selectedEmployee.salary}</p>
+          <p>Status: {selectedEmployee.status}</p>
+          <p>Mobile: {selectedEmployee.mobile}</p>
+        </div>
+      )}
+    </>
+  );
+};
+
+export default Navbar;

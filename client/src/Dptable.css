@@ -1,0 +1,71 @@
+.department-section {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  background-color: black;
+  width: 80%;
+  margin-left: auto;
+}
+
+.department-section h2 {
+  font-size: 40px;
+  color: white;
+  padding-bottom: 25px;
+}
+
+.department-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.department-card {
+  background: #f5f7fc;
+  padding: 18px;
+  border-radius: 10px;
+  margin: 0 10px 10px 10px;
+  /* margin-right: 10px; */
+}
+
+.department-card svg {
+  color: #2864d8;
+}
+
+.department-card h3 {
+  color: #17233e;
+  font-size: 16px;
+}
+
+.department-card p {
+  color: red;
+  font-size: 19px;
+}
+
+@media (max-width: 768px) {
+  .department-section h2 {
+    /* font-size: 32px; */
+  }
+
+  .department-list {
+    /* grid-template-columns: repeat(2, minmax(0, 1fr)); */
+    /* gap: 15px; */
+  }
+}
+
+@media (max-width: 480px) {
+  .department-section h2 {
+    font-size: 24px;
+    /* margin-bottom: 18px; */
+  }
+
+  .department-list {
+    grid-template-columns: 1fr;
+    /* gap: 12px; */
+  }
+
+  .department-card h3 {
+    /* font-size: 14px; */
+  }
+
+  .department-card p {
+    /* font-size: 12px; */
+  }
+}

@@ -57,12 +57,12 @@ const db = mysql.createpOOL({
   keepAliveInitialDelay: 0,
 });
 
-db.connect((err) => {
-  if (err) {
-    console.log("Database connection failed:", err.message);
-  } else {
-    console.log("TiDB Cloud Connected Successfully!");
-  }
-});
+// db.connect((err) => {
+//   if (err) {
+//     console.log("Database connection failed:", err.message);
+//   } else {
+//     console.log("TiDB Cloud Connected Successfully!");
+//   }
+// });
 
 module.exports = db;

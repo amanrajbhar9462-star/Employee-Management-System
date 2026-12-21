@@ -10,7 +10,9 @@ const DepartmentWise = ({ onDepartmentClick }) => {
   useEffect(() => {
     const fetchEmployees = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/employees");
+        const response = await fetch(
+          "https://employee-management-system-is7u.onrender.com/api/employees",
+        );
 
         const data = await response.json();
         setEmployees(data);

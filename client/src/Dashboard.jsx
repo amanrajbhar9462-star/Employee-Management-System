@@ -5,7 +5,7 @@ const Dashboard = ({ setActivePage }) => {
   const [employees, setEmployees] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/employees")
+    fetch("https://employee-management-system-is7u.onrender.com/api/employees")
       .then((res) => res.json())
       .then((data) => setEmployees(data))
       .catch((err) => console.log(err));

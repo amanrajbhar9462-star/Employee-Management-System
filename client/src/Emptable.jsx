@@ -20,8 +20,8 @@ const EmployeeTable = ({ search, department }) => {
   const fetchEmployees = async () => {
     try {
       const url = search.trim()
-        ? `http://localhost:5000/api/employees/search?search=${encodeURIComponent(search)}`
-        : "http://localhost:5000/api/employees";
+        ? `https://employee-management-system-is7u.onrender.com/api/employees/search?search=${encodeURIComponent(search)}`
+        : "https://employee-management-system-is7u.onrender.com/api/employees";
 
       const response = await fetch(url);
       const data = await response.json();
@@ -79,7 +79,7 @@ const EmployeeTable = ({ search, department }) => {
   const handleUpdate = async () => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/employees/${editEmployee}`,
+        `https://employee-management-system-is7u.onrender.com/api/employees/${editEmployee}`,
         {
           method: "PUT",
           headers: {
@@ -115,7 +115,7 @@ const EmployeeTable = ({ search, department }) => {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/employees/${id}`,
+        `https://employee-management-system-is7u.onrender.com/api/employees/${id}`,
         {
           method: "DELETE",
         },

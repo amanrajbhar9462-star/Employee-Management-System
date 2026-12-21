@@ -6,7 +6,7 @@ const History = () => {
   const [selectedHistory, setSelectedHistory] = useState(null);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/history")
+    fetch("https://employee-management-system-is7u.onrender.com/api/history")
       .then((res) => res.json())
       .then((data) => setHistory(data))
       .catch((err) => console.log(err));

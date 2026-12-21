@@ -16,13 +16,16 @@ const Register = ({ onRegister }) => {
     }
 
     try {
-      const response = await fetch("http://localhost:5000/api/admin/register", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        "https://employee-management-system-is7u.onrender.com/api/admin/register",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ name, email, password }),
         },
-        body: JSON.stringify({ name, email, password }),
-      });
+      );
 
       const data = await response.json();
 

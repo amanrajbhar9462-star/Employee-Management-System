@@ -48,7 +48,13 @@ const db = mysql.createpOOL({
 
   ssl: {
     minVersion: "TLSv1.2",
+    rejectUnauthorized: true,
   },
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0,
+  enableKeepAlive: true,
+  keepAliveInitialDelay: 0,
 });
 
 db.connect((err) => {

@@ -39,7 +39,7 @@ const mysql = require("mysql2");
 const fs = require("fs");
 const path = require("path");
 
-const db = mysql.createConnection({
+const db = mysql.createpOOL({
   host: process.env.DB_HOST,
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,

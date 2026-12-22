@@ -94,7 +94,7 @@ app.post("/api/employee", (req, res) => {
 
   const sql = `
     INSERT INTO employee
-    (name, email, mobile, department, salary, city,
+    (name, admin_email, mobile, department, salary, city,
     date_of_birth, gender, address, role, status, joining_date)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `;
@@ -244,53 +244,102 @@ app.delete("/api/employees/:id", (req, res) => {
 const bcrypt = require("bcrypt");
 
 // ADMIN REGISTRATION API
-app.post("/api/admin/register", async (req, res) => {
-  try {
-    const { email, password } = req.body;
+// app.post("/api/admin/register", async (req, res) => {
+//   try {
+//     const { email, password } = req.body;
 
-    if (!email || !password) {
+//     if (!email || !password) {
+//       return res.status(400).json({
+//         message: "Email and Password are required",
+//       });
+//     }
+
+//     // Check existing admin
+//     db.query("SELECT * FROM admin", async (err, result) => {
+//       if (err) {
+//         return res.status(500).json({ message: err.message });
+//       }
+
+//       if (result.length > 0) {
+//         return res.status(400).json({
+//           message: "Admin already exists",
+//         });
+//       }
+
+//       // Hash password
+//       const hashedPassword = await bcrypt.hash(password, 10);
+
+//       // Save admin
+//       db.query(
+//         "INSERT INTO admin (email, password) VALUES (?, ?)",
+//         [email, hashedPassword],
+//         (err, result) => {
+//           if (err) {
+//             return res.status(500).json({
+//               message: err.message,
+//             });
+//           }
+
+//           res.status(201).json({
+//             message: "Admin Registered Successfully",
+//           });
+//         },
+//       );
+//     });
+//   } catch (error) {
+//     res.status(500).json({
+//       message: error.message,
+//     });
+//   }
+// });
+app.post("/api/admin/register", (req, res) => {
+  const fullName = req.body.full_name ?? req.body.name ?? null;
+  const email = req.body.email;
+  const password = req.body.password;
+
+  if (!email || !password) {
+    return res.status(400).json({
+      message: "Email and Password are required",
+    });
+  }
+
+  db.query("SELECT id FROM admin LIMIT 1", (err, result) => {
+    if (err) {
+      console.error("Admin check error:", err);
+      return res.status(500).json({ message: err.message });
+    }
+
+    if (result.length > 0) {
       return res.status(400).json({
-        message: "Email and Password are required",
+        message: "Admin already exists",
       });
     }
 
-    // Check existing admin
-    db.query("SELECT * FROM admin", async (err, result) => {
-      if (err) {
-        return res.status(500).json({ message: err.message });
+    bcrypt.hash(password, 10, (hashErr, hashedPassword) => {
+      if (hashErr) {
+        console.error("Bcrypt error:", hashErr);
+        return res.status(500).json({ message: "Password hashing failed" });
       }
 
-      if (result.length > 0) {
-        return res.status(400).json({
-          message: "Admin already exists",
-        });
-      }
-
-      // Hash password
-      const hashedPassword = await bcrypt.hash(password, 10);
-
-      // Save admin
       db.query(
-        "INSERT INTO admin (email, password) VALUES (?, ?)",
-        [email, hashedPassword],
-        (err, result) => {
-          if (err) {
-            return res.status(500).json({
-              message: err.message,
-            });
+        "INSERT INTO admin (full_name, email, password) VALUES (?, ?, ?)",
+        [fullName, email, hashedPassword],
+        (insertErr) => {
+          if (insertErr) {
+            console.error("Admin insert error:", insertErr);
+            if (insertErr.code === "ER_DUP_ENTRY") {
+              return res.status(409).json({ message: "Admin already exists" });
+            }
+            return res.status(500).json({ message: insertErr.message });
           }
 
-          res.status(201).json({
+          return res.status(201).json({
             message: "Admin Registered Successfully",
           });
         },
       );
     });
-  } catch (error) {
-    res.status(500).json({
-      message: error.message,
-    });
-  }
+  });
 });
 
 // CHECK ADMIN ACCOUNT
@@ -345,7 +394,7 @@ app.post("/api/admin/login", (req, res) => {
       }
 
       // Save Login History
-      saveActivity(admin.email, "LOGIN", "Admin logged in");
+      saveActivity("adminemail", "LOGIN", "Admin logged in");
 
       res.json({
         message: "Login Successful",

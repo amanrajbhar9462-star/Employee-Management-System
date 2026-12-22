@@ -259,139 +259,139 @@ app.delete("/api/employees/:id", (req, res) => {
   });
 });
 
-// const bcrypt = require("bcrypt");
+const bcrypt = require("bcrypt");
 
 // ADMIN REGISTRATION API
-// app.post("/api/admin/register", async (req, res) => {
-//   try {
-//     const { email, password } = req.body;
+app.post("/api/admin/register", async (req, res) => {
+  try {
+    const { email, password } = req.body;
 
-//     if (!email || !password) {
-//       return res.status(400).json({
-//         message: "Email and Password are required",
-//       });
-//     }
+    if (!email || !password) {
+      return res.status(400).json({
+        message: "Email and Password are required",
+      });
+    }
 
-//     // Check existing admin
-//     db.query("SELECT * FROM admin", async (err, result) => {
-//       if (err) {
-//         return res.status(500).json({ message: err.message });
-//       }
+    // Check existing admin
+    db.query("SELECT * FROM admin", async (err, result) => {
+      if (err) {
+        return res.status(500).json({ message: err.message });
+      }
 
-//       if (result.length > 0) {
-//         return res.status(400).json({
-//           message: "Admin already exists",
-//         });
-//       }
+      if (result.length > 0) {
+        return res.status(400).json({
+          message: "Admin already exists",
+        });
+      }
 
-//       // Hash password
-//       const hashedPassword = await bcrypt.hash(password, 10);
+      // Hash password
+      const hashedPassword = await bcrypt.hash(password, 10);
 
-//       // Save admin
-//       db.query(
-//         "INSERT INTO admin (email, password) VALUES (?, ?)",
-//         [email, hashedPassword],
-//         (err, result) => {
-//           if (err) {
-//             return res.status(500).json({
-//               message: err.message,
-//             });
-//           }
+      // Save admin
+      db.query(
+        "INSERT INTO admin (email, password) VALUES (?, ?)",
+        [email, hashedPassword],
+        (err, result) => {
+          if (err) {
+            return res.status(500).json({
+              message: err.message,
+            });
+          }
 
-//           res.status(201).json({
-//             message: "Admin Registered Successfully",
-//           });
-//         },
-//       );
-//     });
-//   } catch (error) {
-//     res.status(500).json({
-//       message: error.message,
-//     });
-//   }
-// });
+          res.status(201).json({
+            message: "Admin Registered Successfully",
+          });
+        },
+      );
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+});
 
-// CHECK ADMIN ACCOUNT
-// app.get("/api/admin/status", (req, res) => {
-//   db.query("SELECT id FROM admin LIMIT 1", (err, result) => {
-//     if (err) {
-//       return res.status(500).json({
-//         message: err.message,
-//       });
-//     }
+CHECK ADMIN ACCOUNT
+app.get("/api/admin/status", (req, res) => {
+  db.query("SELECT id FROM admin LIMIT 1", (err, result) => {
+    if (err) {
+      return res.status(500).json({
+        message: err.message,
+      });
+    }
 
-//     res.json({
-//       adminExists: result.length > 0,
-//     });
-//   });
-// });
+    res.json({
+      adminExists: result.length > 0,
+    });
+  });
+});
 
 // ADMIN LOGIN API
-// app.post("/api/admin/login", (req, res) => {
-//   const { email, password } = req.body;
+app.post("/api/admin/login", (req, res) => {
+  const { email, password } = req.body;
 
-//   if (!email || !password) {
-//     return res.status(400).json({
-//       message: "Email and Password are required",
-//     });
-//   }
+  if (!email || !password) {
+    return res.status(400).json({
+      message: "Email and Password are required",
+    });
+  }
 
-//   db.query(
-//     "SELECT * FROM admin WHERE email = ?",
-//     [email],
-//     async (err, result) => {
-//       if (err) {
-//         return res.status(500).json({
-//           message: err.message,
-//         });
-//       }
+  db.query(
+    "SELECT * FROM admin WHERE email = ?",
+    [email],
+    async (err, result) => {
+      if (err) {
+        return res.status(500).json({
+          message: err.message,
+        });
+      }
 
-//       if (result.length === 0) {
-//         return res.status(401).json({
-//           message: "Invalid Email or Password",
-//         });
-//       }
+      if (result.length === 0) {
+        return res.status(401).json({
+          message: "Invalid Email or Password",
+        });
+      }
 
-//       const admin = result[0];
+      const admin = result[0];
 
-//       const isMatch = await bcrypt.compare(password, admin.password);
+      const isMatch = await bcrypt.compare(password, admin.password);
 
-//       if (!isMatch) {
-//         return res.status(401).json({
-//           message: "Invalid Email or Password",
-//         });
-//       }
+      if (!isMatch) {
+        return res.status(401).json({
+          message: "Invalid Email or Password",
+        });
+      }
 
-//       // Save Login History
-//       saveActivity("adminemail", "LOGIN", "Admin logged in");
+      // Save Login History
+      saveActivity("adminemail", "LOGIN", "Admin logged in");
 
-//       res.json({
-//         message: "Login Successful",
-//         admin: {
-//           id: admin.id,
-//           email: admin.email,
-//         },
-//       });
-//     },
-//   );
-// });
+      res.json({
+        message: "Login Successful",
+        admin: {
+          id: admin.id,
+          email: admin.email,
+        },
+      });
+    },
+  );
+});
 // // ADMIN LOGOUT API
-// app.post("/api/admin/logout", (req, res) => {
-//   const { email } = req.body;
+app.post("/api/admin/logout", (req, res) => {
+  const { email } = req.body;
 
-//   if (!email) {
-//     return res.status(400).json({
-//       message: "Admin email is required",
-//     });
-//   }
+  if (!email) {
+    return res.status(400).json({
+      message: "Admin email is required",
+    });
+  }
 
-//   // Save Logout History
-//   saveActivity(email, "LOGOUT", "Admin logged out");
+  // Save Logout History
+  saveActivity(email, "LOGOUT", "Admin logged out");
 
-//   res.json({
-//     message: "Logout Successful",
-//   });
-// });
+  res.json({
+    message: "Logout Successful",
+  });
+});
 
 // employee search karna name
 app.get("/api/employees/search", (req, res) => {
@@ -421,19 +421,19 @@ app.get("/api/employees/search", (req, res) => {
   });
 });
 // GET ALL ACTIVITY HISTORY
-// app.get("/api/history", (req, res) => {
-//   const sql = "SELECT * FROM history ORDER BY created_Date DESC";
+app.get("/api/history", (req, res) => {
+  const sql = "SELECT * FROM history ORDER BY created_Date DESC";
 
-//   db.query(sql, (err, result) => {
-//     if (err) {
-//       return res.status(500).json({
-//         message: err.message,
-//       });
-//     }
+  db.query(sql, (err, result) => {
+    if (err) {
+      return res.status(500).json({
+        message: err.message,
+      });
+    }
 
-//     res.json(result);
-//   });
-// });
+    res.json(result);
+  });
+});
 
 const PORT = process.env.PORT || 5000;
 

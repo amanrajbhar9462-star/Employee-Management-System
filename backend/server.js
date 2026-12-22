@@ -285,7 +285,7 @@ const bcrypt = require("bcrypt");
 // ADMIN REGISTRATION API
 app.post("/api/admin/register", async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const { full_name, email, password } = req.body;
 
     if (!email || !password) {
       return res.status(400).json({
@@ -310,8 +310,8 @@ app.post("/api/admin/register", async (req, res) => {
 
       // Save admin
       db.query(
-        "INSERT INTO admin (name, email, password) VALUES (?, ?, ?)",
-        [name, email, hashedPassword],
+        "INSERT INTO admin (full_name, email, password) VALUES (?, ?, ?)",
+        [full_name, email, hashedPassword],
         (err, result) => {
           if (err) {
             return res.status(500).json({

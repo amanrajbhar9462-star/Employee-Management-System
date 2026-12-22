@@ -285,9 +285,15 @@ const bcrypt = require("bcrypt");
 // ADMIN REGISTRATION API
 app.post("/api/admin/register", async (req, res) => {
   try {
-    const { full_name, email, password } = req.body;
+    // const { full_name, email, password } = req.body;
 
-    if (!email || !password) {
+    // if (!email || !password) {
+    //   return res.status(400).json({
+    const fullName = (req.body.full_name ?? req.body.name ?? "").trim();
+    const email = (req.body.email ?? "").trim();
+    const password = req.body.password;
+
+    if (!fullName || !email || !password) {
       return res.status(400).json({
         message: "Email and Password are required",
       });

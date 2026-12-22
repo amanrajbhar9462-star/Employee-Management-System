@@ -311,7 +311,7 @@ app.post("/api/admin/register", async (req, res) => {
   }
 });
 
-CHECK ADMIN ACCOUNT
+// CHECK ADMIN ACCOUNT
 app.get("/api/admin/status", (req, res) => {
   db.query("SELECT id FROM admin LIMIT 1", (err, result) => {
     if (err) {

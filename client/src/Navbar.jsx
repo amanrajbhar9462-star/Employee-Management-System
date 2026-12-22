@@ -1,6 +1,6 @@
 import { Bell } from "lucide-react";
 import { useEffect, useState } from "react";
-import "./client/src/Navbar.css";
+import "./Navbar.css";
 
 const Navbar = ({ onSearch }) => {
   const [search, setSearch] = useState("");

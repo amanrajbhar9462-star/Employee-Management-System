@@ -289,8 +289,8 @@ app.post("/api/admin/register", async (req, res) => {
 
       // Save admin
       db.query(
-        "INSERT INTO admin (email, password) VALUES (?, ?)",
-        [email, hashedPassword],
+        "INSERT INTO admin (name, email, password) VALUES (?, ?, ?)",
+        [name, email, hashedPassword],
         (err, result) => {
           if (err) {
             return res.status(500).json({

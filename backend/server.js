@@ -529,8 +529,6 @@
 //   console.log(`Server running on port ${PORT}`);
 // });
 
-
-
 app.post("/api/admin/register", async (req, res) => {
   try {
     const fullName = (req.body.full_name ?? req.body.name ?? "").trim();
@@ -591,4 +589,4 @@ app.post("/api/admin/register", async (req, res) => {
       message: error.message,
     });
   }
-}); ese line by line samghayo
+});

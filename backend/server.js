@@ -28,7 +28,7 @@ app.use(
   }),
 );
 
-// app.options("*", cors());
+app.options(/.*/, cors());
 app.use(express.json());
 // SAVE ACTIVITY HISTORY
 const saveActivity = (adminEmail, action, description, employee = {}) => {

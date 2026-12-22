@@ -285,7 +285,7 @@ const bcrypt = require("bcrypt");
 // ADMIN REGISTRATION API
 app.post("/api/admin/register", async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { name, email, password } = req.body;
 
     if (!email || !password) {
       return res.status(400).json({

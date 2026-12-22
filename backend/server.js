@@ -1,6 +1,5 @@
 require("dotenv").config();
 
-const nodemailer = require("nodemailer");
 const db = require("./db");
 const express = require("express");
 const cors = require("cors");
@@ -30,59 +29,52 @@ app.use(
 
 app.options(/.*/, cors());
 app.use(express.json());
+
 // SAVE ACTIVITY HISTORY
-const saveActivity = (adminEmail, action, description, employee = {}) => {
-  const sql = `
-    INSERT INTO history
-    (
-      admin_email,
-      action,
-      description,
-      employee_id,
-      employee_name,
-      employee_email,
-      employee_mobile,
-      employee_department,
-      employee_salary,
-      employee_status
-    )
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `;
+// const saveActivity = (adminEmail, action, description, employee = {}) => {
+//   const sql = `
+//     INSERT INTO history
+//     (
+//       admin_email,
+//       action,
+//       description,
+//       employee_id,
+//       employee_name,
+//       employee_email,
+//       employee_mobile,
+//       employee_department,
+//       employee_salary,
+//       employee_status
+//     )
+//     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+//   `;
 
-  db.query(
-    sql,
-    [
-      adminEmail || null,
-      action,
-      description,
-      employee.id || null,
-      employee.name || null,
-      employee.email || null,
-      employee.mobile || null,
-      employee.department || null,
-      employee.salary || null,
-      employee.status || null,
-    ],
-    (err) => {
-      if (err) {
-        console.log("Activity History Error:", err.message);
-      }
-    },
-  );
-};
-// EMAIL CONFIGURATION
-// const transporter = nodemailer.createTransport({
-//   service: "gmail",
+//   db.query(
+//     sql,
+//     [
+//       adminEmail || null,
+//       action,
+//       description,
+//       employee.id || null,
+//       employee.name || null,
+//       employee.email || null,
+//       employee.mobile || null,
+//       employee.department || null,
+//       employee.salary || null,
+//       employee.status || null,
+//     ],
+//     (err) => {
+//       if (err) {
+//         console.log("Activity History Error:", err.message);
+//       }
+//     },
+//   );
+// };
 
-//   auth: {
-//     user: process.env.EMAIL_USER,
-//     pass: process.env.EMAIL_PASS,
-//   },
+// app.get("/", (req, res) => {
+//   res.send("Backend Server Running");
 // });
-// Home API
-app.get("/", (req, res) => {
-  res.send("Backend Server Running");
-});
+
 // GET ALL EMPLOYEES
 app.get("/api/employees", (req, res) => {
   const sql = "SELECT * FROM employee";
@@ -205,6 +197,7 @@ app.put("/api/employees/:id", (req, res) => {
     },
   );
 });
+
 // Save Update History
 //       saveActivity(null, "UPDATE", `${name} employee updated`, {
 //         id: id,
@@ -236,7 +229,6 @@ app.get("/api/employees", (req, res) => {
   });
 });
 
-// DELETE EMPLOYEE
 // DELETE EMPLOYEE
 app.delete("/api/employees/:id", (req, res) => {
   const id = req.params.id;
@@ -405,11 +397,11 @@ app.post("/api/admin/logout", (req, res) => {
   }
 
   // Save Logout History
-  saveActivity(email, "LOGOUT", "Admin logged out");
+  // saveActivity(email, "LOGOUT", "Admin logged out");
 
-  res.json({
-    message: "Logout Successful",
-  });
+  //   res.json({
+  //     message: "Logout Successful",
+  //   });
 });
 
 // employee search karna name
@@ -439,20 +431,21 @@ app.get("/api/employees/search", (req, res) => {
     res.json(result);
   });
 });
+
 // GET ALL ACTIVITY HISTORY
-app.get("/api/history", (req, res) => {
-  const sql = "SELECT * FROM history ORDER BY created_Date DESC";
+// app.get("/api/history", (req, res) => {
+//   const sql = "SELECT * FROM history ORDER BY created_Date DESC";
 
-  db.query(sql, (err, result) => {
-    if (err) {
-      return res.status(500).json({
-        message: err.message,
-      });
-    }
+//   db.query(sql, (err, result) => {
+//     if (err) {
+//       return res.status(500).json({
+//         message: err.message,
+//       });
+//     }
 
-    res.json(result);
-  });
-});
+//     res.json(result);
+//   });
+// });
 
 const PORT = process.env.PORT || 5000;
 

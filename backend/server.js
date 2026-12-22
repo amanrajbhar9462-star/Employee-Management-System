@@ -282,76 +282,7 @@ app.delete("/api/employees/:id", (req, res) => {
 
 const bcrypt = require("bcrypt");
 
-// ADMIN REGISTRATION API
-// app.post("/api/admin/register", async (req, res) => {
-//   try {
-//     // const { full_name, email, password } = req.body;
-
-//     // if (!email || !password) {
-//     //   return res.status(400).json({
-//     const fullName = (req.body.full_name ?? req.body.name ?? "").trim();
-//     const email = (req.body.email ?? "").trim();
-//     const password = req.body.password;
-
-//     if (!fullName || !email || !password) {
-//       return res.status(400).json({
-//         message: "Email and Password are required",
-//       });
-//     }
-
-//     // Check existing admin
-//     db.query("SELECT * FROM admin", async (err, result) => {
-//       if (err) {
-//         return res.status(500).json({ message: err.message });
-//       }
-
-//       if (result.length > 0) {
-//         return res.status(400).json({
-//           message: "Admin already exists",
-//         });
-//       }
-
-//       // Hash password
-//       const hashedPassword = await bcrypt.hash(password, 10);
-
-//       // Save admin
-//       db.query(
-//         "INSERT INTO admin (full_name, email, password) VALUES (?, ?, ?)",
-//         [full_name, email, hashedPassword],
-//         (err, result) => {
-//           if (err) {
-//             return res.status(500).json({
-//               message: err.message,
-//             });
-//           }
-
-//           res.status(201).json({
-//             message: "Admin Registered Successfully",
-//           });
-//         },
-//       );
-//     });
-//   } catch (error) {
-//     res.status(500).json({
-//       message: error.message,
-//     });
-//   }
-// });
-
-// // CHECK ADMIN ACCOUNT
-// app.get("/api/admin/status", (req, res) => {
-//   db.query("SELECT id FROM admin LIMIT 1", (err, result) => {
-//     if (err) {
-//       return res.status(500).json({
-//         message: err.message,
-//       });
-//     }
-
-//     res.json({
-//       adminExists: result.length > 0,
-//     });
-//   });
-// });
+// Admin Registration
 app.post("/api/admin/register", async (req, res) => {
   try {
     const fullName = (req.body.full_name ?? req.body.name ?? "").trim();

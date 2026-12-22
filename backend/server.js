@@ -12,7 +12,7 @@ app.use(express.json());
 // SAVE ACTIVITY HISTORY
 const saveActivity = (adminEmail, action, description, employee = {}) => {
   const sql = `
-    INSERT INTO histroy
+    INSERT INTO history
     (
       admin_email,
       action,
@@ -50,14 +50,14 @@ const saveActivity = (adminEmail, action, description, employee = {}) => {
   );
 };
 // EMAIL CONFIGURATION
-const transporter = nodemailer.createTransport({
-  service: "gmail",
+// const transporter = nodemailer.createTransport({
+//   service: "gmail",
 
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS,
-  },
-});
+//   auth: {
+//     user: process.env.EMAIL_USER,
+//     pass: process.env.EMAIL_PASS,
+//   },
+// });
 // Home API
 app.get("/", (req, res) => {
   res.send("Backend Server Running");
@@ -119,18 +119,6 @@ app.post("/api/employee", (req, res) => {
       if (err) {
         return res.status(500).json({ message: err.message });
       }
-
-      // Save Employee Activity
-      saveActivity(null, "ADD", `${name} employee added`, {
-        id: result.insertId,
-        name: name,
-        email: email,
-        mobile: phone,
-        department: department,
-        salary: salary,
-        status: status,
-      });
-
       res.status(201).json({
         message: "Employee Added Successfully",
         id: result.insertId,
@@ -138,6 +126,26 @@ app.post("/api/employee", (req, res) => {
     },
   );
 });
+
+// Save Employee Activity
+//       saveActivity(null, "ADD", `${name} employee added`, {
+//         id: result.insertId,
+//         name: name,
+//         email: email,
+//         mobile: phone,
+//         department: department,
+//         salary: salary,
+//         status: status,
+//       });
+
+//       res.status(201).json({
+//         message: "Employee Added Successfully",
+//         id: result.insertId,
+//       });
+//     },
+//   );
+// });
+
 // UPDATE EMPLOYEE
 app.put("/api/employees/:id", (req, res) => {
   const id = req.params.id;
@@ -170,24 +178,30 @@ app.put("/api/employees/:id", (req, res) => {
           message: "Employee not found",
         });
       }
-
-      // Save Update History
-      saveActivity(null, "UPDATE", `${name} employee updated`, {
-        id: id,
-        name: name,
-        email: email,
-        mobile: mobile,
-        department: department,
-        salary: salary,
-        status: status,
-      });
-
       res.json({
         message: "Employee Updated Successfully",
       });
     },
   );
 });
+// Save Update History
+//       saveActivity(null, "UPDATE", `${name} employee updated`, {
+//         id: id,
+//         name: name,
+//         email: email,
+//         mobile: mobile,
+//         department: department,
+//         salary: salary,
+//         status: status,
+//       });
+
+//       res.json({
+//         message: "Employee Updated Successfully",
+//       });
+//     },
+//   );
+// });
+
 // GET ALL EMPLOYEES
 app.get("/api/employees", (req, res) => {
   const sql = "SELECT * FROM employee";
@@ -202,13 +216,16 @@ app.get("/api/employees", (req, res) => {
 });
 
 // DELETE EMPLOYEE
+// DELETE EMPLOYEE
 app.delete("/api/employees/:id", (req, res) => {
   const id = req.params.id;
 
   // Employee ki details pehle fetch karo
   db.query("SELECT * FROM employee WHERE id = ?", [id], (err, result) => {
     if (err) {
-      return res.status(500).json({ message: err.message });
+      return res.status(500).json({
+        message: err.message,
+      });
     }
 
     if (result.length === 0) {
@@ -219,7 +236,7 @@ app.delete("/api/employees/:id", (req, res) => {
 
     const employee = result[0];
 
-    // Employee delete karo
+    // Employee delete karna
     db.query("DELETE FROM employee WHERE id = ?", [id], (err) => {
       if (err) {
         return res.status(500).json({
@@ -227,13 +244,13 @@ app.delete("/api/employees/:id", (req, res) => {
         });
       }
 
-      // Delete history save karo
-      saveActivity(
-        null,
-        "DELETE",
-        `${employee.name} employee deleted`,
-        employee,
-      );
+      // Delete history save karna
+      // saveActivity(
+      //   null,
+      //   "DELETE",
+      //   `${employee.name} employee deleted`,
+      //   employee,
+      // );
 
       res.json({
         message: "Employee Deleted Successfully",
@@ -241,7 +258,8 @@ app.delete("/api/employees/:id", (req, res) => {
     });
   });
 });
-const bcrypt = require("bcrypt");
+
+// const bcrypt = require("bcrypt");
 
 // ADMIN REGISTRATION API
 // app.post("/api/admin/register", async (req, res) => {
@@ -292,137 +310,88 @@ const bcrypt = require("bcrypt");
 //     });
 //   }
 // });
-app.post("/api/admin/register", (req, res) => {
-  const fullName = req.body.full_name ?? req.body.name ?? null;
-  const email = req.body.email;
-  const password = req.body.password;
-
-  if (!email || !password) {
-    return res.status(400).json({
-      message: "Email and Password are required",
-    });
-  }
-
-  db.query("SELECT id FROM admin LIMIT 1", (err, result) => {
-    if (err) {
-      console.error("Admin check error:", err);
-      return res.status(500).json({ message: err.message });
-    }
-
-    if (result.length > 0) {
-      return res.status(400).json({
-        message: "Admin already exists",
-      });
-    }
-
-    bcrypt.hash(password, 10, (hashErr, hashedPassword) => {
-      if (hashErr) {
-        console.error("Bcrypt error:", hashErr);
-        return res.status(500).json({ message: "Password hashing failed" });
-      }
-
-      db.query(
-        "INSERT INTO admin (full_name, email, password) VALUES (?, ?, ?)",
-        [fullName, email, hashedPassword],
-        (insertErr) => {
-          if (insertErr) {
-            console.error("Admin insert error:", insertErr);
-            if (insertErr.code === "ER_DUP_ENTRY") {
-              return res.status(409).json({ message: "Admin already exists" });
-            }
-            return res.status(500).json({ message: insertErr.message });
-          }
-
-          return res.status(201).json({
-            message: "Admin Registered Successfully",
-          });
-        },
-      );
-    });
-  });
-});
 
 // CHECK ADMIN ACCOUNT
-app.get("/api/admin/status", (req, res) => {
-  db.query("SELECT id FROM admin LIMIT 1", (err, result) => {
-    if (err) {
-      return res.status(500).json({
-        message: err.message,
-      });
-    }
+// app.get("/api/admin/status", (req, res) => {
+//   db.query("SELECT id FROM admin LIMIT 1", (err, result) => {
+//     if (err) {
+//       return res.status(500).json({
+//         message: err.message,
+//       });
+//     }
 
-    res.json({
-      adminExists: result.length > 0,
-    });
-  });
-});
+//     res.json({
+//       adminExists: result.length > 0,
+//     });
+//   });
+// });
 
 // ADMIN LOGIN API
-app.post("/api/admin/login", (req, res) => {
-  const { email, password } = req.body;
+// app.post("/api/admin/login", (req, res) => {
+//   const { email, password } = req.body;
 
-  if (!email || !password) {
-    return res.status(400).json({
-      message: "Email and Password are required",
-    });
-  }
+//   if (!email || !password) {
+//     return res.status(400).json({
+//       message: "Email and Password are required",
+//     });
+//   }
 
-  db.query(
-    "SELECT * FROM admin WHERE email = ?",
-    [email],
-    async (err, result) => {
-      if (err) {
-        return res.status(500).json({
-          message: err.message,
-        });
-      }
+//   db.query(
+//     "SELECT * FROM admin WHERE email = ?",
+//     [email],
+//     async (err, result) => {
+//       if (err) {
+//         return res.status(500).json({
+//           message: err.message,
+//         });
+//       }
 
-      if (result.length === 0) {
-        return res.status(401).json({
-          message: "Invalid Email or Password",
-        });
-      }
+//       if (result.length === 0) {
+//         return res.status(401).json({
+//           message: "Invalid Email or Password",
+//         });
+//       }
 
-      const admin = result[0];
+//       const admin = result[0];
 
-      const isMatch = await bcrypt.compare(password, admin.password);
+//       const isMatch = await bcrypt.compare(password, admin.password);
 
-      if (!isMatch) {
-        return res.status(401).json({
-          message: "Invalid Email or Password",
-        });
-      }
+//       if (!isMatch) {
+//         return res.status(401).json({
+//           message: "Invalid Email or Password",
+//         });
+//       }
 
-      // Save Login History
-      saveActivity("adminemail", "LOGIN", "Admin logged in");
+//       // Save Login History
+//       saveActivity("adminemail", "LOGIN", "Admin logged in");
 
-      res.json({
-        message: "Login Successful",
-        admin: {
-          id: admin.id,
-          email: admin.email,
-        },
-      });
-    },
-  );
-});
-// ADMIN LOGOUT API
-app.post("/api/admin/logout", (req, res) => {
-  const { email } = req.body;
+//       res.json({
+//         message: "Login Successful",
+//         admin: {
+//           id: admin.id,
+//           email: admin.email,
+//         },
+//       });
+//     },
+//   );
+// });
+// // ADMIN LOGOUT API
+// app.post("/api/admin/logout", (req, res) => {
+//   const { email } = req.body;
 
-  if (!email) {
-    return res.status(400).json({
-      message: "Admin email is required",
-    });
-  }
+//   if (!email) {
+//     return res.status(400).json({
+//       message: "Admin email is required",
+//     });
+//   }
 
-  // Save Logout History
-  saveActivity(email, "LOGOUT", "Admin logged out");
+//   // Save Logout History
+//   saveActivity(email, "LOGOUT", "Admin logged out");
 
-  res.json({
-    message: "Logout Successful",
-  });
-});
+//   res.json({
+//     message: "Logout Successful",
+//   });
+// });
 
 // employee search karna name
 app.get("/api/employees/search", (req, res) => {
@@ -452,19 +421,20 @@ app.get("/api/employees/search", (req, res) => {
   });
 });
 // GET ALL ACTIVITY HISTORY
-app.get("/api/history", (req, res) => {
-  const sql = "SELECT * FROM histroy ORDER BY created_Date DESC";
+// app.get("/api/history", (req, res) => {
+//   const sql = "SELECT * FROM history ORDER BY created_Date DESC";
 
-  db.query(sql, (err, result) => {
-    if (err) {
-      return res.status(500).json({
-        message: err.message,
-      });
-    }
+//   db.query(sql, (err, result) => {
+//     if (err) {
+//       return res.status(500).json({
+//         message: err.message,
+//       });
+//     }
 
-    res.json(result);
-  });
-});
+//     res.json(result);
+//   });
+// });
+
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {

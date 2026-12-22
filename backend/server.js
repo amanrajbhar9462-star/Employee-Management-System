@@ -1,6 +1,6 @@
 require("dotenv").config();
 
-const nodemailer = require("nodemailer");
+// const nodemailer = require("nodemailer");
 const db = require("./db");
 const express = require("express");
 const cors = require("cors");
@@ -224,19 +224,18 @@ app.put("/api/employees/:id", (req, res) => {
 // });
 
 // GET ALL EMPLOYEES
-app.get("/api/employees", (req, res) => {
-  const sql = "SELECT * FROM employee";
+// app.get("/api/employees", (req, res) => {
+//   const sql = "SELECT * FROM employee";
 
-  db.query(sql, (err, result) => {
-    if (err) {
-      return res.status(500).json({ message: err.message });
-    }
+//   db.query(sql, (err, result) => {
+//     if (err) {
+//       return res.status(500).json({ message: err.message });
+//     }
 
-    res.json(result);
-  });
-});
+//     res.json(result);
+//   });
+// });
 
-// DELETE EMPLOYEE
 // DELETE EMPLOYEE
 app.delete("/api/employees/:id", (req, res) => {
   const id = req.params.id;

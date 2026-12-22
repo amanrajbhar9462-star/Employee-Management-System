@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 import Addempl from "./Addempl";
-import "./App.css";
+// import "./App.css";
 import Dashboard from "./Dashboard";
 import Dptable from "./Dptable";
 import Emptable from "./Emptable";

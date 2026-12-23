@@ -47,19 +47,7 @@
 
   flex-shrink: 0;
 }
-.add-employee button {
-  background: #2864d8;
-  color: white;
-  border: none;
-  padding: 12px 30px;
-  border-radius: 7px;
-  font-size: 15px;
-  cursor: pointer;
 
-  width: 200px;
-  display: block;
-  margin: 10px auto;
-}
 @media (max-width: 480px) {
   .search-box button {
     background: #2563eb;

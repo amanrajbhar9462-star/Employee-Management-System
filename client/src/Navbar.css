@@ -50,7 +50,7 @@
 
 @media (max-width: 480px) {
   .search-box button {
-    background: #2563eb;
+    background-color: #2563eb;
     color: white;
     border: none;
     padding: 7px 3px;
@@ -133,10 +133,11 @@
   .search-box button {
     padding: 6px 5px;
     font-size: 12px;
+    color: blue;
   }
 }
 
-@media (max-width: 480px) {
+/* @media (max-width: 480px) {
   .search-box {
     width: 60%;
     flex: none;
@@ -151,4 +152,4 @@
     font-size: 11px;
     padding: 6px 5px;
   }
-}
+} */

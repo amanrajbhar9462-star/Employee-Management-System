@@ -24,14 +24,16 @@
 }
 
 .search-box input {
-  flex: 5;
+  /* flex: 5; */
   border: none;
   background: transparent;
   font-size: 14px;
-
-  width: 100%;
+  /* width: 100%; */
+  min-width: 0;
   border: none;
   outline: none;
+
+  flex: 1;
 }
 
 .navbar-right {
@@ -58,10 +60,10 @@
   cursor: pointer;
   white-space: nowrap;
   transition: 0.3s;
-
   cursor: pointer;
-
   flex-shrink: 0;
+  white-space: nowrap;
+  margin-left: 8px;
 }
 
 .search-box button:hover {
@@ -75,7 +77,7 @@
   position: absolute;
   top: 100%;
   left: 0;
-  width: 100%;
+  width: 80%;
   background: white;
   color: black;
   border: 1px solid #ddd;
@@ -119,7 +121,7 @@
 
 @media (max-width: 768px) {
   .search-box {
-    width: 70%;
+    width: 60%;
     padding: 8px 5px;
     flex: 1;
   }

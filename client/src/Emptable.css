@@ -124,6 +124,10 @@
     padding: 8px;
   }
 
+  .employee-status-box {
+    grid-template-columns: 1fr;
+  }
+
   .status-column {
     padding: 8px;
   }

@@ -22,7 +22,6 @@
   padding: 18px;
   border-radius: 10px;
   margin: 0 10px 10px 10px;
-  /* margin-right: 10px; */
 }
 
 .department-card svg {
@@ -39,33 +38,12 @@
   font-size: 19px;
 }
 
-@media (max-width: 768px) {
-  .department-section h2 {
-    /* font-size: 32px; */
-  }
-
-  .department-list {
-    /* grid-template-columns: repeat(2, minmax(0, 1fr)); */
-    /* gap: 15px; */
-  }
-}
-
 @media (max-width: 480px) {
   .department-section h2 {
     font-size: 24px;
-    /* margin-bottom: 18px; */
   }
 
   .department-list {
     grid-template-columns: 1fr;
-    /* gap: 12px; */
-  }
-
-  .department-card h3 {
-    /* font-size: 14px; */
-  }
-
-  .department-card p {
-    /* font-size: 12px; */
   }
 }

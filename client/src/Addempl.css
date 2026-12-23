@@ -1,6 +1,5 @@
 .add-employee {
   background-color: black;
-  /* background-color: aquamarine; */
   padding: 30px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
   margin-left: 20%;
@@ -71,12 +70,13 @@
   border-radius: 7px;
   font-size: 14px;
   box-sizing: border-box;
-  resize: none; 
+  resize: none;
   outline: none;
 }
 
 .add-employee textarea:focus {
   border-color: #2563eb;
+}
 
 @media (max-width: 768px) {
   .add-employee {
@@ -91,11 +91,9 @@
   }
 }
 
-
 @media (max-width: 480px) {
   .add-employee {
     width: 100%;
-    /* margin: 0; */
     padding: 15px;
     box-sizing: border-box;
     margin-left: 70px;

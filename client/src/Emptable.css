@@ -2,15 +2,13 @@
   background: black;
   width: 80%;
   margin-left: 20%;
-  /* padding: 15px; */
-  /* box-sizing: border-box; */
 }
 
 .employee-section h2 {
   color: black;
   font-size: 30px;
   font-weight: bold;
-  /* padding: 15px; */
+
   background-color: white;
   text-align: center;
 }
@@ -26,11 +24,8 @@
 }
 
 .status-column {
-  /* min-width: 0; */
   background: #111;
   padding: 12px;
-  /* border-radius: 8px; */
-  /* overflow-x: auto; */
 }
 
 .status-column h2 {
@@ -71,7 +66,6 @@
 .employee-name {
   color: white;
   font-weight: bold;
-  /* cursor: pointer; */
 }
 
 .employee-name:hover {
@@ -125,11 +119,6 @@
 }
 
 @media (max-width: 768px) {
-  /* .employee-section {
-    width: 80%;
-    margin-left: 20%;
-  } */
-
   .employee-status-box {
     gap: 10px;
     padding: 8px;

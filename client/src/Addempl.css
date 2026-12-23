@@ -28,13 +28,13 @@
 .add-employee label {
   color: white;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 25px;
   text-align: left;
 }
 
 .add-employee input,
 .add-employee select {
-  width: 100%;
+  width: 80%;
   padding: 13px;
   border: 1px solid #dce1eb;
   border-radius: 7px;

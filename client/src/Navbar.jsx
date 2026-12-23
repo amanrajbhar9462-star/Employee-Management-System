@@ -1,4 +1,3 @@
-import { Bell } from "lucide-react";
 import { useEffect, useState } from "react";
 import "./Navbar.css";
 
@@ -91,9 +90,7 @@ const Navbar = ({ onSearch }) => {
           )}
         </div>
 
-        <div className="navbar-right">
-          <Bell size={22} color="blue" />
-        </div>
+        <div className="navbar-right"></div>
       </header>
       {selectedEmployee && (
         <div className="search-employee-card">

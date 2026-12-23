@@ -126,6 +126,7 @@
 
   .employee-status-box {
     grid-template-columns: 1fr;
+    gap: 20px;
   }
 
   .status-column {

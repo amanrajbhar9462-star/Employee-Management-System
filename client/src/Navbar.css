@@ -14,6 +14,13 @@
   border-radius: 8px;
   width: 75%;
   margin-left: 10px;
+
+  align-items: center;
+
+  flex: 1;
+
+  position: relative;
+  box-sizing: border-box;
 }
 
 .search-box input {
@@ -21,10 +28,18 @@
   border: none;
   background: transparent;
   font-size: 14px;
+
+  width: 100%;
+  border: none;
+  outline: none;
 }
 
 .navbar-right {
-  padding-left: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
 }
 
 @media (max-width: 480px) {
@@ -43,6 +58,10 @@
   cursor: pointer;
   white-space: nowrap;
   transition: 0.3s;
+
+  cursor: pointer;
+
+  flex-shrink: 0;
 }
 
 .search-box button:hover {

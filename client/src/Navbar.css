@@ -116,3 +116,26 @@
   margin: 8px 0;
   font-size: 14px;
 }
+
+@media (max-width: 768px) {
+  .search-box {
+    width: auto;
+    padding: 8px 5px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .search-box input {
+    font-size: 12px;
+  }
+
+  .search-box button {
+    padding: 6px 5px;
+    font-size: 12px;
+  }
+
+  .navbar-right {
+    padding-left: 0;
+    flex-shrink: 0;
+  }
+}

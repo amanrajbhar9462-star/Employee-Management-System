@@ -43,9 +43,9 @@
 }
 
 @media (max-width: 480px) {
-  .navbar-right {
+  /* .navbar-right {
     padding-left: 5px;
-  }
+  } */
 }
 
 .search-box button {
@@ -119,10 +119,9 @@
 
 @media (max-width: 768px) {
   .search-box {
-    width: auto;
+    width: 70%;
     padding: 8px 5px;
     flex: 1;
-    min-width: 0;
   }
 
   .search-box input {

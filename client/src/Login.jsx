@@ -32,8 +32,8 @@ const Login = ({ onLogin, onForgotPassword }) => {
         return;
       }
 
-      alert("Login Successful!");
-      onLogin();
+      // alert("Login Successful!");
+      // onLogin();
     } catch (error) {
       console.log("Login Error:", error);
       alert("Server Connection Failed");

@@ -57,7 +57,7 @@ const Dashboard = ({ setActivePage }) => {
         <div className="stat-card" onClick={() => setActivePage("Departments")}>
           <Building2 size={30} />
           <h3>Total Departments</h3>
-          <p>{totalDepartments.size}</p>
+          <p>{totalDepartments}</p>
         </div>
       </div>
     </div>

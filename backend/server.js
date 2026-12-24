@@ -169,7 +169,6 @@ app.post("/api/admin/login", (req, res) => {
         saveActivity(admin.email, "LOGIN", "Admin logged in");
 
         return res.json({
-          message: "Login Successful",
           admin: {
             id: admin.id,
             full_name: admin.full_name,
@@ -242,7 +241,7 @@ app.get("/api/employees/search", (req, res) => {
 // ADD EMPLOYEE
 app.post("/api/employee", (req, res) => {
   const {
-    name,
+    full_name,
     email,
     phone,
     department,
@@ -258,7 +257,7 @@ app.post("/api/employee", (req, res) => {
 
   const sql = `
     INSERT INTO employee
-    (name, admin_email, mobile, department, salary, city,
+    (full_name, admin_email, mobile, department, salary, city,
     date_of_birth, gender, address, role, status, joining_date)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `;
@@ -266,7 +265,7 @@ app.post("/api/employee", (req, res) => {
   db.query(
     sql,
     [
-      name,
+      full_name,
       email,
       phone,
       department,
@@ -286,7 +285,7 @@ app.post("/api/employee", (req, res) => {
 
       saveActivity(null, "ADD", `${name} employee added`, {
         id: result.insertId,
-        name,
+        full_name,
         email,
         mobile: phone,
         department,
@@ -309,7 +308,7 @@ app.put("/api/employees/:id", (req, res) => {
 
   const sql = `
     UPDATE employee
-    SET name = ?,
+    SET full_name = ?,
         email = ?,
         department = ?,
         salary = ?,
@@ -320,7 +319,7 @@ app.put("/api/employees/:id", (req, res) => {
 
   db.query(
     sql,
-    [name, email, department, salary, status, mobile, id],
+    [full_name, email, department, salary, status, mobile, id],
     (err, result) => {
       if (err) {
         return res.status(500).json({ message: err.message });
@@ -332,7 +331,7 @@ app.put("/api/employees/:id", (req, res) => {
 
       saveActivity(null, "UPDATE", `${name} employee updated`, {
         id,
-        name,
+        full_name,
         email,
         mobile,
         department,

@@ -2,7 +2,7 @@ import { useState } from "react";
 import "./Addempl.css";
 const AddEmployee = () => {
   const [formData, setFormData] = useState({
-    name: "",
+    full_name: "",
     email: "",
     phone: "",
     department: "",
@@ -47,7 +47,7 @@ const AddEmployee = () => {
       alert("Employee added successfully!");
 
       setFormData({
-        name: "",
+        full_name: "",
         email: "",
         phone: "",
         department: "",

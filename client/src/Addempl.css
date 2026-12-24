@@ -74,7 +74,8 @@ select {
 
 .add-employee textarea {
   height: 100px;
-  width: 60%;
+  width: 54%;
+  border-radius: 7px;
   box-sizing: border-box;
   resize: none;
 }

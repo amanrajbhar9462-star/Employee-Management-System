@@ -8,44 +8,26 @@ const bcrypt = require("bcrypt");
 const app = express();
 
 const allowedOrigins = [
-  "https://employee-management-system-3i3w.vercel.app ",
+  "https://employee-management-system-3i3w.vercel.app",
   "http://localhost:5173",
   "http://localhost:3000",
 ];
 
-// app.use(
-//   cors({
-//     origin(origin, callback) {
-//       if (!origin || allowedOrigins.includes(origin)) {
-//         return callback(null, true);
-//       }
-//       return callback(null, false);
-//     },
-//     credentials: true,
-//     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-//     allowedHeaders: ["Content-Type", "Authorization"],
-//   }),
-// );
-
-// app.options(/.*/, cors());
 app.use(
   cors({
-    origin: (origin, callback) => {
-      if (
-        !origin ||
-        origin.endsWith(".vercel.app") ||
-        origin === "http://localhost:5173" ||
-        origin === "http://localhost:3000"
-      ) {
-        callback(null, true);
-      } else {
-        callback(new Error("Not allowed by CORS"));
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
       }
+      return callback(null, false);
     },
+    credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
+
+app.options(/.*/, cors());
 app.use(express.json());
 
 // Safe activity logger (table ready hone par DB insert enable kar sakte hain)

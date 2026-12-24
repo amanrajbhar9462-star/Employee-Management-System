@@ -8,8 +8,8 @@ const EmployeeTable = ({ search, department }) => {
   const [selectedEmployee, setSelectedEmployee] = useState(null);
 
   const [formData, setFormData] = useState({
-    name: "",
-    email: "",
+    Full_name: "",
+    admin_email: "",
     mobile: "",
     department: "",
     salary: "",
@@ -58,8 +58,8 @@ const EmployeeTable = ({ search, department }) => {
     setEditEmployee(employee.id);
 
     setFormData({
-      name: employee.name || "",
-      email: employee.email || "",
+      name: employee.full_name || "",
+      email: employee.admin_email || "",
       mobile: employee.mobile || "",
       status: employee.status || "",
       department: employee.department || "",
@@ -162,7 +162,7 @@ const EmployeeTable = ({ search, department }) => {
                 className="employee-name"
                 onClick={() => handleEmployeeClick(employee)}
               >
-                {employee.name}
+                {employee.full_name}
               </span>
             </td>
           </tr>
@@ -196,11 +196,11 @@ const EmployeeTable = ({ search, department }) => {
           <h3>Employee Details</h3>
 
           <p>
-            <strong>Name:</strong> {selectedEmployee.name}
+            <strong>Name:</strong> {selectedEmployee.Full_name}
           </p>
 
           <p>
-            <strong>Email:</strong> {selectedEmployee.email}
+            <strong>Email:</strong> {selectedEmployee.admin_email}
           </p>
 
           <p>
@@ -242,14 +242,14 @@ const EmployeeTable = ({ search, department }) => {
           <input
             name="name"
             placeholder="Name"
-            value={formData.name}
+            value={formData.Full_name}
             onChange={handleChange}
           />
 
           <input
             name="email"
             placeholder="Email"
-            value={formData.email}
+            value={formData.admin_email}
             onChange={handleChange}
           />
 

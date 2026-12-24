@@ -17,7 +17,9 @@ const Dashboard = ({ setActivePage }) => {
     (emp) => emp.status === "Inactive",
   );
 
-  const totalDepartments = new Set(employees.map((emp) => emp.department));
+  const departments = ["IT", "HR", "Finance", "Marketing", "Sales"];
+
+  const totalDepartments = departments.length;
   return (
     <div className="dashboard">
       <div className="welcome">

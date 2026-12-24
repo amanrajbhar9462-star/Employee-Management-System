@@ -8,7 +8,7 @@ const bcrypt = require("bcrypt");
 const app = express();
 
 const allowedOrigins = [
-  "https://employee-management-system-3i3w.vercel.app",
+  "https://employee-management-system-3i3w.vercel.app ",
   "http://localhost:5173",
   "http://localhost:3000",
 ];
@@ -283,7 +283,7 @@ app.post("/api/employee", (req, res) => {
         return res.status(500).json({ message: err.message });
       }
 
-      saveActivity(null, "ADD", `${name} employee added`, {
+      saveActivity(null, "ADD", `${full_name} employee added`, {
         id: result.insertId,
         full_name,
         admin_email,

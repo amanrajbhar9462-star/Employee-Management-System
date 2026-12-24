@@ -48,7 +48,7 @@ const AddEmployee = () => {
 
       setFormData({
         full_name: "",
-        email: "",
+        admin_email: "",
         phone: "",
         department: "",
         salary: "",
@@ -74,18 +74,18 @@ const AddEmployee = () => {
         <label>Full Name</label>
         <input
           type="text"
-          name="name"
+          name="full_name"
           placeholder="Enter full name"
-          value={formData.name}
+          value={formData.full_name}
           onChange={handleChange}
           required
         />
         <label>Email Address</label>
         <input
           type="email"
-          name="email"
+          name="admin_email"
           placeholder="Enter email"
-          value={formData.email}
+          value={formData.admin_email}
           onChange={handleChange}
           required
         />

@@ -34,16 +34,7 @@
 }
 
 input,
-textarea {
-  width: 50%;
-  padding: 13px;
-  border: 1px solid #dce1eb;
-  border-radius: 7px;
-  outline: none;
-  font-size: 14px;
-  margin-bottom: 10px;
-}
-
+textarea,
 select {
   width: 50%;
   padding: 13px;
@@ -51,7 +42,7 @@ select {
   border-radius: 7px;
   outline: none;
   font-size: 14px;
-  margin-bottom: 10px;
+  /* margin-bottom: 10px; */
 }
 
 .add-employee input:focus,

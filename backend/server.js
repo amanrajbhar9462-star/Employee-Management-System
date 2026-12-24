@@ -242,7 +242,7 @@ app.get("/api/employees/search", (req, res) => {
 app.post("/api/employee", (req, res) => {
   const {
     full_name,
-    email,
+    admin_email,
     phone,
     department,
     salary,
@@ -266,7 +266,7 @@ app.post("/api/employee", (req, res) => {
     sql,
     [
       full_name,
-      email,
+      admin_email,
       phone,
       department,
       salary,
@@ -286,7 +286,7 @@ app.post("/api/employee", (req, res) => {
       saveActivity(null, "ADD", `${name} employee added`, {
         id: result.insertId,
         full_name,
-        email,
+        admin_email,
         mobile: phone,
         department,
         salary,

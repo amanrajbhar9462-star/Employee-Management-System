@@ -34,8 +34,18 @@
 }
 
 input,
+textarea {
+  width: 50%;
+  padding: 13px;
+  border: 1px solid #dce1eb;
+  border-radius: 7px;
+  outline: none;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
 select {
-  width: 100px;
+  width: 50%;
   padding: 13px;
   border: 1px solid #dce1eb;
   border-radius: 7px;
@@ -72,15 +82,9 @@ select {
 }
 
 .add-employee textarea {
-  width: 80%;
   height: 100px;
-  padding: 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 7px;
-  font-size: 14px;
   box-sizing: border-box;
   resize: none;
-  outline: none;
 }
 
 .add-employee textarea:focus {

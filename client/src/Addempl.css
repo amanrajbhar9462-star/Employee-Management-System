@@ -33,9 +33,12 @@
   text-align: left;
 }
 
-.add-employee input {
+.add-employee input,
+textarea,
+select {
   width: 50%;
   padding: 13px;
+  margin: 0 20px 0 20px;
   border: 1px solid #dce1eb;
   border-radius: 7px;
   outline: none;
@@ -43,19 +46,8 @@
   /* margin-bottom: 10px; */
 }
 
-.add-employee select {
-  width: 50%;
-  padding: 13px;
-  border: 1px solid #dce1eb;
-  border-radius: 7px;
-  outline: none;
-  font-size: 14px;
-  /* margin-bottom: 10px; */
-}
-.add-employee input:focus {
-  border-color: #2864d8;
-}
-add-employee select:focus {
+.add-employee input:focus,
+.add-employee select:focus {
   border-color: #2864d8;
 }
 
@@ -83,8 +75,6 @@ add-employee select:focus {
 
 .add-employee textarea {
   height: 100px;
-  width: 54%;
-  border-radius: 7px;
   box-sizing: border-box;
   resize: none;
 }

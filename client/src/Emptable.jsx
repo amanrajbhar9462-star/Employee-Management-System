@@ -8,7 +8,7 @@ const EmployeeTable = ({ search, department }) => {
   const [selectedEmployee, setSelectedEmployee] = useState(null);
 
   const [formData, setFormData] = useState({
-    Full_name: "",
+    full_name: "",
     admin_email: "",
     mobile: "",
     department: "",
@@ -58,8 +58,8 @@ const EmployeeTable = ({ search, department }) => {
     setEditEmployee(employee.id);
 
     setFormData({
-      name: employee.full_name || "",
-      email: employee.admin_email || "",
+      full_name: employee.full_name || "",
+      admin_email: employee.admin_email || "",
       mobile: employee.mobile || "",
       status: employee.status || "",
       department: employee.department || "",
@@ -71,7 +71,7 @@ const EmployeeTable = ({ search, department }) => {
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value,
+      [e.target.full_name]: e.target.value,
     });
   };
 
@@ -196,7 +196,7 @@ const EmployeeTable = ({ search, department }) => {
           <h3>Employee Details</h3>
 
           <p>
-            <strong>Name:</strong> {selectedEmployee.Full_name}
+            <strong>Name:</strong> {selectedEmployee.full_name}
           </p>
 
           <p>
@@ -240,14 +240,14 @@ const EmployeeTable = ({ search, department }) => {
           <h3>Edit Employee</h3>
 
           <input
-            name="name"
+            name="full_name"
             placeholder="Name"
-            value={formData.Full_name}
+            value={formData.full_name}
             onChange={handleChange}
           />
 
           <input
-            name="email"
+            name="admin_email"
             placeholder="Email"
             value={formData.admin_email}
             onChange={handleChange}

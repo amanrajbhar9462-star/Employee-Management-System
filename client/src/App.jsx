@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-
 import Addempl from "./Addempl";
 import "./App.css";
 import Dashboard from "./Dashboard";
@@ -10,29 +9,23 @@ import Login from "./Login";
 import Navbar from "./Navbar";
 import Register from "./Register";
 import Sidebar from "./Sidebar";
-
 function App() {
   const [activePage, setActivePage] = useState("Dashboard");
   const [search, setSearch] = useState("");
   const [selectedDepartment, setSelectedDepartment] = useState("");
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [adminExists, setAdminExists] = useState(null);
-
   const [admin, setAdmin] = useState(null);
-
   useEffect(() => {
     const checkAdmin = async () => {
       try {
         const response = await fetch(
           "https://employee-management-system-is7u.onrender.com/api/admin/status",
         );
-
         const data = await response.json();
-
         if (!response.ok) {
           throw new Error(data.message);
         }
-
         setAdminExists(data.adminExists);
       } catch (error) {
         console.log("Admin Check Error:", error);

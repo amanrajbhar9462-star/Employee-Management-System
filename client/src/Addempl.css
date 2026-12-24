@@ -33,9 +33,7 @@
   text-align: left;
 }
 
-.add-employee input
-/* textarea, 
-select */ {
+.add-employee input {
   width: 50%;
   padding: 13px;
   border: 1px solid #dce1eb;
@@ -45,7 +43,7 @@ select */ {
   /* margin-bottom: 10px; */
 }
 
-select {
+.add-employee select {
   width: 50%;
   padding: 13px;
   border: 1px solid #dce1eb;

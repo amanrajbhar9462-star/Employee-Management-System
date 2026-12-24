@@ -33,7 +33,7 @@
   text-align: left;
 }
 
-input,
+.add-employee input,
 textarea,
 select {
   width: 50%;

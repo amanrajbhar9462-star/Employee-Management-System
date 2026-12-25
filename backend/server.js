@@ -304,7 +304,7 @@ app.post("/api/employee", (req, res) => {
 // UPDATE EMPLOYEE
 app.put("/api/employees/:id", (req, res) => {
   const id = req.params.id;
-  const { name, email, department, salary, status, mobile } = req.body;
+  const { full_name, email, department, salary, status, mobile } = req.body;
 
   const sql = `
     UPDATE employee

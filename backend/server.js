@@ -240,6 +240,7 @@ app.get("/api/employees/search", (req, res) => {
 
 // ADD EMPLOYEE
 app.post("/api/employee", (req, res) => {
+  const employeeStatus = req.body.status || "Active";
   const {
     full_name,
     admin_email,
@@ -258,7 +259,7 @@ app.post("/api/employee", (req, res) => {
   const sql = `
     INSERT INTO employee
     (full_name, admin_email, mobile, department, salary, city,
-    date_of_birth, gender, address, role, status, joining_date)
+    date_of_birth, gender, address, role,  employeeStatus, joining_date)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `;
 
@@ -275,7 +276,7 @@ app.post("/api/employee", (req, res) => {
       gender,
       address,
       role,
-      status,
+      employeeStatus,
       joining_date,
     ],
     (err, result) => {
@@ -290,7 +291,7 @@ app.post("/api/employee", (req, res) => {
         mobile: phone,
         department,
         salary,
-        status,
+        employeeStatus,
       });
 
       return res.status(201).json({

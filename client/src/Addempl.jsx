@@ -131,9 +131,8 @@ const AddEmployee = () => {
         </select>
         <label>Status</label>
         <select name="status" value={formData.status} onChange={handleChange}>
-          <option value="">Select Status</option>
-          <option value="Active">Married</option>
-          <option value="Inactive">Unmarried</option>
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
         </select>
         <label>Joining Date</label>
         <input

@@ -259,7 +259,7 @@ app.post("/api/employee", (req, res) => {
   const sql = `
     INSERT INTO employee
     (full_name, admin_email, mobile, department, salary, city,
-    date_of_birth, gender, address, role,  employeeStatus, joining_date)
+    date_of_birth, gender, address, role,  status, joining_date)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `;
 

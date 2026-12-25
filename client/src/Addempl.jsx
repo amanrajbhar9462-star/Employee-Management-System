@@ -27,6 +27,8 @@ const AddEmployee = () => {
     e.preventDefault();
 
     try {
+      console.log("Form Data:", formData);
+
       const response = await fetch(
         "https://employee-management-system-is7u.onrender.com/api/employee",
         {
@@ -82,7 +84,7 @@ const AddEmployee = () => {
         />
         <label>Email Address</label>
         <input
-          type="email"
+          type="admin_email"
           name="admin_email"
           placeholder="Enter email"
           value={formData.admin_email}

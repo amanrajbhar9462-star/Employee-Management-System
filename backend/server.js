@@ -218,7 +218,7 @@ app.get("/api/employees/search", (req, res) => {
 
   const sql = `
     SELECT * FROM employee
-    WHERE name LIKE ?
+    WHERE full_name LIKE ?
     OR mobile LIKE ?
     OR department LIKE ?
     OR city LIKE ?

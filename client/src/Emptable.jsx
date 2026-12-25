@@ -71,7 +71,7 @@ const EmployeeTable = ({ search, department }) => {
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.full_name]: e.target.value,
+      [e.target.name]: e.target.value,
     });
   };
 

@@ -304,12 +304,13 @@ app.post("/api/employee", (req, res) => {
 // UPDATE EMPLOYEE
 app.put("/api/employees/:id", (req, res) => {
   const id = req.params.id;
-  const { full_name, email, department, salary, status, mobile } = req.body;
+  const { full_name, admin_email, department, salary, status, mobile } =
+    req.body;
 
   const sql = `
     UPDATE employee
     SET full_name = ?,
-        email = ?,
+        admin_email = ?,
         department = ?,
         salary = ?,
         status = ?,
@@ -319,7 +320,7 @@ app.put("/api/employees/:id", (req, res) => {
 
   db.query(
     sql,
-    [full_name, email, department, salary, status, mobile, id],
+    [full_name, admin_email, department, salary, status, mobile, id],
     (err, result) => {
       if (err) {
         return res.status(500).json({ message: err.message });

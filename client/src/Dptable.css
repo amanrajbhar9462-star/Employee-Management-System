@@ -22,6 +22,7 @@
   padding: 18px;
   border-radius: 10px;
   margin: 0 10px 10px 10px;
+  cursor: pointer;
 }
 
 .department-card svg {
@@ -42,6 +43,7 @@
   .department-list {
     grid-template-columns: repeat(2, 1fr);
     gap: 15px;
+    cursor: pointer;
   }
 
   .department-section h2 {
@@ -57,6 +59,7 @@
   .department-list {
     grid-template-columns: 1fr;
     gap: 12px;
+    cursor: pointer;
   }
 
   .department-section h2 {

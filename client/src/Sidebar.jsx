@@ -51,11 +51,6 @@ const Sidebar = ({ setActivePage, onLogout }) => {
           <span className="menu-label">History</span>
         </span>
 
-        {/* <span onClick={() => setActivePage("Setting")}>
-          <Settings />
-          <span className="menu-label">Settings</span>
-        </span> */}
-
         <span onClick={handleLogout}>
           <LogOut />
           <span className="menu-label">Logout</span>

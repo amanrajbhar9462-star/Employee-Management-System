@@ -70,37 +70,6 @@ const saveActivity = (adminEmail, action, description, employee = {}) => {
     },
   );
 };
-// Safe activity logger (table ready hone par DB insert enable kar sakte hain)
-// const saveActivity = (adminEmail, action, description, employee = {}) => {
-// Agar history table active ho to uncomment karke use karein:
-// const sql = `
-//   INSERT INTO history
-//   (
-//     admin_email, action, description, employee_id, employee_name,
-//     employee_email, employee_mobile, employee_department,
-//     employee_salary, employee_status
-//   )
-//   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-// `;
-// db.query(
-//   sql,
-//   [
-//     adminEmail || null,
-//     action,
-//     description,
-//     employee.id || null,
-//     employee.name || null,
-//     employee.email || null,
-//     employee.mobile || null,
-//     employee.department || null,
-//     employee.salary || null,
-//     employee.status || null,
-//   ],
-//   (err) => {
-//     if (err) console.error("Activity History Error:", err.message);
-//   },
-// );
-// };
 
 // HEALTH CHECK
 app.get("/", (req, res) => {

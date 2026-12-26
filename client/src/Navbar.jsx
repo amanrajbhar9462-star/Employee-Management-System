@@ -42,25 +42,47 @@ const Navbar = ({ onSearch }) => {
   //   setSelectedEmployee(employee);
   //   onSearch(employee.name);
   // };
+  // const handleSelect = (employee) => {
+  //   setSearch(employee.full_name);
+  //   setSuggestions([]);
+  //   setSelectedEmployee(null);
+  // };
   const handleSelect = (employee) => {
     setSearch(employee.full_name);
     setSuggestions([]);
-    setSelectedEmployee(null);
+    setSelectedEmployee(employee);
+    onSearch(employee.full_name);
   };
 
   // const handleSearch = () => {
   //   onSearch(search);
   //   setSuggestions([]);
   // };
+  // const handleSearch = () => {
+  //   const found = employees.find(
+  //     (emp) =>
+  //       (emp.full_name || "").toLowerCase() === search.trim().toLowerCase(),
+  //   );
+
+  //   setSelectedEmployee(found || null);
+  //   onSearch(search);
+  //   setSuggestions([]);
+  // };
   const handleSearch = () => {
+    const value = search.trim().toLowerCase();
+
     const found = employees.find(
-      (emp) =>
-        (emp.full_name || "").toLowerCase() === search.trim().toLowerCase(),
+      (emp) => (emp.full_name || "").toLowerCase() === value,
     );
 
     setSelectedEmployee(found || null);
-    onSearch(search);
+    setSearch(found ? found.full_name : search.trim());
+    onSearch(found ? found.full_name : "");
     setSuggestions([]);
+
+    if (!found && value !== "") {
+      alert("Employee not found!");
+    }
   };
 
   return (

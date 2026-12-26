@@ -10,15 +10,14 @@ import Navbar from "./Navbar";
 import Register from "./Register";
 import Sidebar from "./Sidebar";
 function App() {
-  // const [activePage, setActivePage] = useState("Dashboard");
   const [activePage, setActivePage] = useState(
     () => sessionStorage.getItem("activePage") || "Dashboard",
   );
   const [search, setSearch] = useState("");
   const [selectedDepartment, setSelectedDepartment] = useState("");
-  // const [isLoggedIn, setIsLoggedIn] = useState(false);
+
   const [adminExists, setAdminExists] = useState(null);
-  // const [admin, setAdmin] = useState(null);
+
   const [admin, setAdmin] = useState(() => {
     try {
       return JSON.parse(sessionStorage.getItem("admin"));
@@ -64,10 +63,6 @@ function App() {
   if (!isLoggedIn) {
     return (
       <Login
-        // onLogin={(adminData) => {
-        //   setAdmin(adminData);
-        //   setIsLoggedIn(true);
-        // }}
         onLogin={(adminData) => {
           sessionStorage.setItem("admin", JSON.stringify(adminData));
           setAdmin(adminData);
@@ -81,13 +76,6 @@ function App() {
     <div className="app">
       <Sidebar
         setActivePage={setActivePage}
-        // onLogout={() => {
-        //   setIsLoggedIn(false);
-        //   setAdmin(null);
-        //   setActivePage("Dashboard");
-        //   setSearch("");
-        //   setSelectedDepartment("");
-        // }}
         onLogout={() => {
           sessionStorage.removeItem("admin");
           sessionStorage.removeItem("activePage");

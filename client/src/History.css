@@ -113,7 +113,14 @@
   .history-container .desktop-column {
     display: none;
   }
-
+  .history-close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    border: none;
+    background: none;
+    font-size: 28px;
+  }
   .history-container table {
     width: 100%;
   }

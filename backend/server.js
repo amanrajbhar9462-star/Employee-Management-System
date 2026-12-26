@@ -309,7 +309,7 @@ app.post("/api/employee", (req, res) => {
     gender,
     address,
     role,
-    status,
+    // status,
     joining_date,
   } = req.body;
 
@@ -348,7 +348,7 @@ app.post("/api/employee", (req, res) => {
         mobile: phone,
         department,
         salary,
-        status: employeeStatus,,
+        status: employeeStatus,
       });
 
       return res.status(201).json({

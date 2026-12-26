@@ -52,6 +52,11 @@ function App() {
       sessionStorage.setItem("activePage", activePage);
     }
   }, [activePage, isLoggedIn]);
+  const handleDepartmentClick = (department) => {
+    setSelectedDepartment(department);
+    setSearch("");
+    setActivePage("Employees");
+  };
   if (adminExists === null) {
     return <p>Loading...</p>;
   }
@@ -96,7 +101,7 @@ function App() {
             <>
               <Dashboard setActivePage={setActivePage} admin={admin} />
 
-              <Dptable onDepartmentClick={setSelectedDepartment} />
+              <Dptable onDepartmentClick={handleDepartmentClick} />
 
               <Emptable search={search} department={selectedDepartment} />
             </>
@@ -116,7 +121,7 @@ function App() {
 
           {activePage === "Departments" && (
             <>
-              <Dptable onDepartmentClick={setSelectedDepartment} />
+              <Dptable onDepartmentClick={handleDepartmentClick} />
 
               {selectedDepartment && (
                 <Emptable search="" department={selectedDepartment} />
@@ -125,7 +130,7 @@ function App() {
           )}
 
           {activePage === "Employees" && (
-            <Emptable search={search} department="" />
+            <Emptable search={search} department={selectedDepartment} />
           )}
 
           {activePage === "ActiveEmployees" && (

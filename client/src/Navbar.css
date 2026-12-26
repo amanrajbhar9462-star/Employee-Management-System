@@ -115,29 +115,25 @@
 }
 
 @media (max-width: 480px) {
-  /* .suggestions {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 80%;
-    background: white;
-    color: black;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    max-height: 200px;
-    overflow-y: auto;
-    z-index: 1000;
+  .search-box {
+    background-color: #f4f6fa;
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-left: 10px;
+    align-items: center;
+    flex: 1;
+    position: relative;
+    box-sizing: border-box;
+    flex: none;
+    /* margin: 5px 0; */
+    display: flex;
+    align-items: center;
+    background-color: #f4f6fa;
+    padding: 12px 18px;
+    border-radius: 8px;
+    width: 100%;
+    flex: none;
   }
-
-  .suggestion-item {
-    padding: 10px;
-    cursor: pointer;
-  } */
-
-  /* .suggestion-item:hover {
-    background-color: #e8e8e8;
-  } */
-
   .search-employee-card {
     position: relative;
     width: 70%;

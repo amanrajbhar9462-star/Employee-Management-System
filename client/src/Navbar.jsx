@@ -50,8 +50,7 @@ const Navbar = ({ onSearch }) => {
   const handleSelect = (employee) => {
     setSearch(employee.full_name);
     setSuggestions([]);
-    setSelectedEmployee(employee);
-    onSearch(employee.full_name);
+    setSelectedEmployee(null);
   };
 
   // const handleSearch = () => {

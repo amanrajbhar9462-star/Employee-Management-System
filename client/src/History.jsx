@@ -39,20 +39,12 @@ const History = () => {
               <td className="desktop-column">{item.admin_email}</td>
 
               <td>
-                {/* {item.employee_name && (
-                   <button
-                  //   className="history-id"
-                  //   onClick={() => setSelectedHistory(item)}
-                  // >
-                  //   {item.employee_name}
-                  // </button> */}
                 <button
                   className="history-id"
                   onClick={() => setSelectedHistory(item)}
                 >
                   {item.employee_name || item.description || item.action}
                 </button>
-                {/* )} */}
               </td>
 
               <td>{new Date(item.created_date).toLocaleString("en-IN")}</td>

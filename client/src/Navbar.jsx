@@ -92,6 +92,12 @@ const Navbar = ({ onSearch }) => {
       </header>
       {selectedEmployee && (
         <div className="search-employee-card">
+          <button
+            className="close-card"
+            onClick={() => setSelectedEmployee(null)}
+          >
+            ×
+          </button>
           <h3>{selectedEmployee.full_name}</h3>
           <p>Email: {selectedEmployee.admin_email}</p>
           <p>Department: {selectedEmployee.department}</p>

@@ -257,9 +257,15 @@ app.get("/api/employees/search", (req, res) => {
     }
 
     if (search !== "") {
-      saveActivity(null, "SEARCH", `Admin searched for: ${search}`);
-    }
+      const employee = result[0];
 
+      saveActivity(
+        null,
+        "SEARCH",
+        `Employee search: ${search}`,
+        employee || {},
+      );
+    }
     return res.json(result);
   });
 });

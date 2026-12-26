@@ -8,7 +8,14 @@ const History = () => {
   useEffect(() => {
     fetch("https://employee-management-system-is7u.onrender.com/api/history")
       .then((res) => res.json())
-      .then((data) => setHistory(data))
+      .then((data) => {
+        if (Array.isArray(data)) {
+          setHistory(data);
+        } else {
+          console.log("History API Error:", data);
+          setHistory([]);
+        }
+      })
       .catch((err) => console.log(err));
   }, []);
 
@@ -48,7 +55,7 @@ const History = () => {
                 {/* )} */}
               </td>
 
-              <td>{new Date(item.created_Date).toLocaleString("en-IN")}</td>
+              <td>{new Date(item.created_date).toLocaleString("en-IN")}</td>
             </tr>
           ))}
         </tbody>

@@ -44,7 +44,7 @@ const saveActivity = (adminEmail, action, description, employee = {}) => {
       employee_department,
       employee_salary,
       employee_status,
-      created_Date
+      created_date
     )
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())
   `;
@@ -244,7 +244,7 @@ app.get("/api/history", (req, res) => {
   const sql = `
     SELECT *
     FROM histroy
-    ORDER BY created_Date DESC
+    ORDER BY created_date DESC
   `;
 
   db.query(sql, (err, result) => {

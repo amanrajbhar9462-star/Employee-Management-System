@@ -29,7 +29,7 @@ const Navbar = ({ onSearch }) => {
     }
 
     const filtered = employees.filter((emp) =>
-      emp.name.toLowerCase().startsWith(value.toLowerCase()),
+      (emp.full_name || "").toLowerCase().startsWith(value.toLowerCase()),
     );
 
     setSuggestions(filtered);
@@ -43,7 +43,7 @@ const Navbar = ({ onSearch }) => {
   //   onSearch(employee.name);
   // };
   const handleSelect = (employee) => {
-    setSearch(employee.name);
+    setSearch(employee.full_name);
     setSuggestions([]);
     setSelectedEmployee(null);
   };
@@ -54,7 +54,8 @@ const Navbar = ({ onSearch }) => {
   // };
   const handleSearch = () => {
     const found = employees.find(
-      (emp) => emp.name.toLowerCase() === search.trim().toLowerCase(),
+      (emp) =>
+        (emp.full_name || "").toLowerCase() === search.trim().toLowerCase(),
     );
 
     setSelectedEmployee(found || null);
@@ -83,7 +84,7 @@ const Navbar = ({ onSearch }) => {
                   className="suggestion-item"
                   onClick={() => handleSelect(employee)}
                 >
-                  {employee.name}
+                  {employee.full_name}
                 </div>
               ))}
             </div>
@@ -94,8 +95,8 @@ const Navbar = ({ onSearch }) => {
       </header>
       {selectedEmployee && (
         <div className="search-employee-card">
-          <h3>{selectedEmployee.name}</h3>
-          <p>Email: {selectedEmployee.email}</p>
+          <h3>{selectedEmployee.full_name}</h3>
+          <p>Email: {selectedEmployee.admin_email}</p>
           <p>Department: {selectedEmployee.department}</p>
           <p>Salary: ₹{selectedEmployee.salary}</p>
           <p>Status: {selectedEmployee.status}</p>

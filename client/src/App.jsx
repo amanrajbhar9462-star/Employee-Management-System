@@ -103,19 +103,17 @@ function App() {
 
               <Dptable onDepartmentClick={handleDepartmentClick} />
 
-              <Emptable search={search} department={selectedDepartment} />
+              {/* <Emptable search={search} department={selectedDepartment} /> */}
             </>
           )}
 
-          {/* {activePage === "AllEmployees" && (
-            <Emptable search="" department="" />
-          )} */}
           {activePage === "AllEmployees" && (
             <Emptable search="" department="" status="All" />
           )}
-          {/* {activePage === "InactiveEmployees" && (
-            <Emptable search="" department="" />
-          )} */}
+          {activePage === "Employees" && (
+            <Emptable search="" department="" status="All" />
+          )}
+
           {activePage === "InactiveEmployees" && (
             <Emptable search="" department="" status="Inactive" />
           )}
@@ -140,10 +138,6 @@ function App() {
           {activePage === "Employees" && (
             <Emptable search={search} department={selectedDepartment} />
           )}
-
-          {/* {activePage === "ActiveEmployees" && (
-            <Emptable search="" department="" />
-          )} */}
         </div>
       </main>
     </div>

@@ -6,9 +6,10 @@
 }
 
 .department-section h2 {
-  font-size: 40px;
+  font-size: 30px;
   color: white;
-  padding-bottom: 25px;
+  padding-bottom: 8px;
+  text-align: center;
 }
 
 .department-list {

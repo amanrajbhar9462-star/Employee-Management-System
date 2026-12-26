@@ -173,7 +173,12 @@ const EmployeeTable = ({ search, department, status = "all" }) => {
 
   return (
     <div className="employee-section">
-      <div className="employee-status-box">
+      {/* <div className="employee-status-box"> */}
+      <div
+        className={`employee-status-box ${
+          status !== "All" ? "single-status" : ""
+        }`}
+      >
         <div className="status-column">
           {/* <h2>Active Employees</h2> */}
           {status !== "Inactive" && <h2>Active Employees</h2>}

@@ -1,12 +1,21 @@
 import { Eye, EyeOff, Users } from "lucide-react";
-import { useState } from "react";
+// import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./Login.css";
 
 const Login = ({ onLogin, onForgotPassword }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-
+  const [adminName, setAdminName] = useState("");
+  useEffect(() => {
+    fetch(
+      "https://employee-management-system-is7u.onrender.com/api/admin/details",
+    )
+      .then((res) => res.json())
+      .then((data) => setAdminName(data.full_name))
+      .catch((error) => console.log("Admin Name Error:", error));
+  }, []);
   const handleLogin = async (e) => {
     e.preventDefault();
 
@@ -45,7 +54,8 @@ const Login = ({ onLogin, onForgotPassword }) => {
       <div className="login-box">
         <div className="login-logo">
           <Users size={45} />
-          <h2>ROHIT</h2>
+          {/* <h2>ROHIT</h2> */}
+          <h2>{adminName || "ADMIN"}</h2>
           <p>Employee Management System</p>
         </div>
 

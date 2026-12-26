@@ -85,6 +85,20 @@ app.get("/api/admin/status", (req, res) => {
     return res.json({ adminExists: result.length > 0 });
   });
 });
+// GET ADMIN NAME
+app.get("/api/admin/details", (req, res) => {
+  db.query("SELECT full_name FROM admin LIMIT 1", (err, result) => {
+    if (err) {
+      return res.status(500).json({ message: err.message });
+    }
+
+    if (result.length === 0) {
+      return res.status(404).json({ message: "Admin not found" });
+    }
+
+    return res.json({ full_name: result[0].full_name });
+  });
+});
 
 // ADMIN REGISTRATION
 app.post("/api/admin/register", async (req, res) => {

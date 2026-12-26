@@ -2,7 +2,7 @@ import { Pencil, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import "./Emptable.css";
 
-const EmployeeTable = ({ search, department }) => {
+const EmployeeTable = ({ search, department, status = "all" }) => {
   const [editEmployee, setEditEmployee] = useState(null);
   const [employees, setEmployees] = useState([]);
   const [selectedEmployee, setSelectedEmployee] = useState(null);
@@ -175,17 +175,21 @@ const EmployeeTable = ({ search, department }) => {
     <div className="employee-section">
       <div className="employee-status-box">
         <div className="status-column">
-          <h2>Active Employees</h2>
+          {/* <h2>Active Employees</h2> */}
+          {status !== "Inactive" && <h2>Active Employees</h2>}
 
-          {renderEmployeeTable(activeEmployees)}
+          {/* {renderEmployeeTable(activeEmployees)} */}
+          {status !== "Inactive" && renderEmployeeTable(activeEmployees)}
 
           {activeEmployees.length === 0 && <p>No active employees.</p>}
         </div>
 
         <div className="status-column">
-          <h2>Inactive Employees</h2>
+          {/* <h2>Inactive Employees</h2> */}
+          {status !== "Active" && <h2>Inactive Employees</h2>}
 
-          {renderEmployeeTable(inactiveEmployees)}
+          {/* {renderEmployeeTable(inactiveEmployees)} */}
+          {status !== "Active" && renderEmployeeTable(inactiveEmployees)}
 
           {inactiveEmployees.length === 0 && <p>No inactive employees.</p>}
         </div>

@@ -30,6 +30,10 @@ const Sidebar = ({ setActivePage, onLogout }) => {
           <LayoutDashboard />
           <span className="menu-label">Dashboard</span>
         </span>
+        <span onClick={() => setActivePage("Departments")}>
+          <Building2 />
+          <span className="menu-label">Departments</span>
+        </span>
 
         <span onClick={() => setActivePage("Employees")}>
           <Users />
@@ -39,11 +43,6 @@ const Sidebar = ({ setActivePage, onLogout }) => {
         <span onClick={() => setActivePage("addEmployee")}>
           <UserPlus />
           <span className="menu-label">Add Employee</span>
-        </span>
-
-        <span onClick={() => setActivePage("Departments")}>
-          <Building2 />
-          <span className="menu-label">Departments</span>
         </span>
 
         <span onClick={() => setActivePage("History")}>

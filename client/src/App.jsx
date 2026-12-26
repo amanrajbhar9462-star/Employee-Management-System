@@ -107,12 +107,20 @@ function App() {
             </>
           )}
 
+          {/* {activePage === "AllEmployees" && (
+            <Emptable search="" department="" />
+          )} */}
           {activePage === "AllEmployees" && (
-            <Emptable search="" department="" />
+            <Emptable search="" department="" status="All" />
           )}
-
-          {activePage === "InactiveEmployees" && (
+          {/* {activePage === "InactiveEmployees" && (
             <Emptable search="" department="" />
+          )} */}
+          {activePage === "InactiveEmployees" && (
+            <Emptable search="" department="" status="Inactive" />
+          )}
+          {activePage === "ActiveEmployees" && (
+            <Emptable search="" department="" status="Active" />
           )}
 
           {activePage === "addEmployee" && <Addempl />}
@@ -133,9 +141,9 @@ function App() {
             <Emptable search={search} department={selectedDepartment} />
           )}
 
-          {activePage === "ActiveEmployees" && (
+          {/* {activePage === "ActiveEmployees" && (
             <Emptable search="" department="" />
-          )}
+          )} */}
         </div>
       </main>
     </div>

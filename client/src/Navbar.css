@@ -116,24 +116,12 @@
 
 @media (max-width: 480px) {
   .search-box {
-    background-color: #f4f6fa;
-    padding: 8px 10px;
-    border-radius: 8px;
-    margin-left: 10px;
-    align-items: center;
-    flex: 1;
-    position: relative;
+    width: 80%;
+    margin-left: 20%;
+    padding: 15px 12px;
     box-sizing: border-box;
-    flex: none;
-    /* margin: 5px 0; */
-    display: flex;
-    align-items: center;
-    background-color: #f4f6fa;
-    padding: 12px 18px;
-    border-radius: 8px;
-    width: 100%;
-    flex: none;
   }
+
   .search-employee-card {
     position: relative;
     width: 70%;

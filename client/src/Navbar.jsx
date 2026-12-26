@@ -36,37 +36,13 @@ const Navbar = ({ onSearch }) => {
   };
 
   // Suggestion select karna
-  // const handleSelect = (employee) => {
-  //   setSearch(employee.name);
-  //   setSuggestions([]);
-  //   setSelectedEmployee(employee);
-  //   onSearch(employee.name);
-  // };
-  // const handleSelect = (employee) => {
-  //   setSearch(employee.full_name);
-  //   setSuggestions([]);
-  //   setSelectedEmployee(null);
-  // };
+
   const handleSelect = (employee) => {
     setSearch(employee.full_name);
     setSuggestions([]);
     setSelectedEmployee(null);
   };
 
-  // const handleSearch = () => {
-  //   onSearch(search);
-  //   setSuggestions([]);
-  // };
-  // const handleSearch = () => {
-  //   const found = employees.find(
-  //     (emp) =>
-  //       (emp.full_name || "").toLowerCase() === search.trim().toLowerCase(),
-  //   );
-
-  //   setSelectedEmployee(found || null);
-  //   onSearch(search);
-  //   setSuggestions([]);
-  // };
   const handleSearch = () => {
     const value = search.trim().toLowerCase();
 

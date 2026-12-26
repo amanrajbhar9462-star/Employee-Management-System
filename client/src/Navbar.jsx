@@ -44,6 +44,10 @@ const Navbar = ({ onSearch }) => {
   };
 
   const handleSearch = () => {
+    fetch(
+      `https://employee-management-system-is7u.onrender.com/api/employees/search?search=${encodeURIComponent(search.trim())}`,
+    ).catch((err) => console.log(err));
+
     const value = search.trim().toLowerCase();
 
     const found = employees.find(

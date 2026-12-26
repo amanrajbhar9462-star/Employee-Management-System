@@ -133,6 +133,55 @@
   grid-template-columns: 1fr;
 }
 
+.edit-form {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 500px;
+  max-width: 90%;
+  padding: 30px;
+  box-sizing: border-box;
+
+  background: white;
+  color: black;
+  border-radius: 12px;
+
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+
+  z-index: 1000;
+}
+
+.edit-form h3 {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.edit-form input {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  box-sizing: border-box;
+  font-size: 15px;
+}
+
+.edit-form button {
+  padding: 12px 20px;
+  margin: 8px;
+  border: none;
+  border-radius: 6px;
+  background: green;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.edit-form button:last-child {
+  background: red;
+}
 @media (max-width: 768px) {
   .employee-status-box {
     gap: 10px;

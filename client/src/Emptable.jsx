@@ -153,7 +153,7 @@ const EmployeeTable = ({ search, department }) => {
                 className="employee-id"
                 onClick={() => handleEmployeeClick(employee)}
               >
-                {employee.id}
+                EMS-{employee.id}
               </span>
             </td>
 

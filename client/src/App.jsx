@@ -55,7 +55,8 @@ function App() {
   const handleDepartmentClick = (department) => {
     setSelectedDepartment(department);
     setSearch("");
-    setActivePage("Employees");
+    // setActivePage("Employees");
+    setActivePage("Departments");
   };
   if (adminExists === null) {
     return <p>Loading...</p>;
@@ -128,7 +129,12 @@ function App() {
               <Dptable onDepartmentClick={handleDepartmentClick} />
 
               {selectedDepartment && (
-                <Emptable search="" department={selectedDepartment} />
+                // <Emptable search="" department={selectedDepartment} />
+                <Emptable
+                  search=""
+                  department={selectedDepartment}
+                  status="All"
+                />
               )}
             </>
           )}

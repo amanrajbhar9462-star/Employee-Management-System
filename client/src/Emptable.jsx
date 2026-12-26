@@ -140,7 +140,7 @@ const EmployeeTable = ({ search, department, status = "all" }) => {
     <table>
       <thead>
         <tr>
-          <th>ID</th>
+          <th>EMS-ID</th>
           <th>Employee Name</th>
         </tr>
       </thead>

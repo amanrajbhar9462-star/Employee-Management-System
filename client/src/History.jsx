@@ -21,7 +21,7 @@ const History = () => {
 
   return (
     <div className="history-container">
-      <h2>Activity History</h2>
+      <h1>Activity History</h1>
 
       <table>
         <thead>

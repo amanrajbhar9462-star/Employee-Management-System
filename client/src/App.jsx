@@ -135,9 +135,9 @@ function App() {
             </>
           )}
 
-          {activePage === "Employees" && (
+          {/* {activePage === "Employees" && (
             <Emptable search={search} department={selectedDepartment} />
-          )}
+          )} */}
         </div>
       </main>
     </div>

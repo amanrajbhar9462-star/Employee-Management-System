@@ -26,7 +26,7 @@ const DepartmentWise = ({ onDepartmentClick }) => {
 
   return (
     <div className="department-section">
-      <h1>Department Wise Employees</h1>
+      <h2>Department Wise Employees</h2>
 
       <div className="department-list">
         {departments.map((department, index) => {

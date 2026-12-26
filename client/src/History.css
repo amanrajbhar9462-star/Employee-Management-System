@@ -1,11 +1,11 @@
 .history-container {
   width: 80%;
   margin-left: 20%;
-  color: #fff;
+  color: black;
 }
 
-.history-container h2 {
-  font-size: 26px;
+.history-container h1 {
+  font-size: 30px;
   margin-bottom: 25px;
   font-weight: bold;
   color: white;
@@ -15,9 +15,9 @@
   width: 100%;
   table-layout: fixed;
   border-collapse: collapse;
-  background: #fff;
+  background: black;
 
-  color: red;
+  color: white;
 }
 
 .history-container th {
@@ -37,7 +37,7 @@
 }
 
 .history-container tbody tr:hover {
-  background: black;
+  background: white;
 }
 
 .history-container tr:hover td {

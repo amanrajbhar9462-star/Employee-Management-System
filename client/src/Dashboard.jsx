@@ -1,7 +1,7 @@
 import { Building2, UserCheck, UserMinus, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import "./Dashboard.css";
-// const Dashboard = ({ setActivePage }) => {
+
 const Dashboard = ({ setActivePage, admin }) => {
   const [employees, setEmployees] = useState([]);
 
@@ -25,7 +25,7 @@ const Dashboard = ({ setActivePage, admin }) => {
     <div className="dashboard">
       <div className="welcome">
         <h1>Dashboard</h1>
-        {/* <p>Welcome back, Rohit ! Here's what's happening today.</p> */}
+
         <p>
           Welcome back, {admin?.full_name || "Admin"}! Here's what's happening
           today.

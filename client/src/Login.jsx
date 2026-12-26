@@ -78,9 +78,7 @@ const Login = ({ onLogin, onForgotPassword }) => {
               {showPassword ? <EyeOff /> : <Eye />}
             </span>
           </div>
-          {/* <p className="forgot-password" onClick={onForgotPassword}>
-            Forgot Password?
-          </p> */}
+
           <button type="submit">Login</button>
         </form>
       </div>

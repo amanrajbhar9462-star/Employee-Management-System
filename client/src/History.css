@@ -36,12 +36,12 @@
   font-size: 14px;
 }
 
-.history-container tbody tr:hover {
+/* .history-container tbody tr:hover {
   background: white;
-}
+} */
 
 .history-container tr:hover td {
-  transition: 0.2s;
+  transition: width 0.3s ease;
 }
 
 .history-id {

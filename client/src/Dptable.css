@@ -6,9 +6,9 @@
 }
 
 .department-section h2 {
-  font-size: 40px;
+  font-size: 30px;
   color: white;
-  padding-bottom: 25px;
+  padding-bottom: 5px;
 }
 
 .department-list {
@@ -38,16 +38,6 @@
   font-size: 19px;
 }
 
-/* @media (max-width: 480px) {
-  .department-section h2 {
-    font-size: 24px;
-  }
-
-  .department-list {
-    grid-template-columns: 1fr;
-  }
-} */
-
 @media (min-width: 481px) and (max-width: 768px) {
   .department-list {
     grid-template-columns: repeat(2, 1fr);
@@ -70,8 +60,8 @@
   }
 
   .department-section h2 {
-    font-size: 24px;
-    padding-bottom: 15px;
+    font-size: 21px;
+    padding-bottom: 5px;
   }
 
   .department-card {

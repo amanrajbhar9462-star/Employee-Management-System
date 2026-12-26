@@ -4,7 +4,7 @@
   background-color: black;
   margin-left: 20%;
   align-items: center;
-  padding: 10px 0px;
+  padding: 5px 0px;
 }
 
 .search-box {
@@ -151,20 +151,3 @@
     font-size: 12px;
   }
 }
-
-/* @media (max-width: 480px) {
-  .search-box {
-    width: 60%;
-    flex: none;
-    padding: 7px 5px;
-  }
-
-  .search-box input {
-    font-size: 11px;
-  }
-
-  .search-box button {
-    font-size: 11px;
-    padding: 6px 5px;
-  }
-} */

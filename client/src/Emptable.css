@@ -42,11 +42,23 @@
   border-collapse: collapse;
 }
 
+/* .employee-section th,
+.employee-section td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #444;
+} */
 .employee-section th,
 .employee-section td {
   padding: 12px;
   text-align: center;
   border-bottom: 1px solid #444;
+}
+
+.employee-section th:first-child,
+.employee-section td:first-child {
+  text-align: left;
+  padding-left: 0;
 }
 
 .employee-section th {

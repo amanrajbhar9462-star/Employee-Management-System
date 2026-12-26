@@ -102,8 +102,6 @@ function App() {
               <Dashboard setActivePage={setActivePage} admin={admin} />
 
               <Dptable onDepartmentClick={handleDepartmentClick} />
-
-              {/* <Emptable search={search} department={selectedDepartment} /> */}
             </>
           )}
 
@@ -134,10 +132,6 @@ function App() {
               )}
             </>
           )}
-
-          {/* {activePage === "Employees" && (
-            <Emptable search={search} department={selectedDepartment} />
-          )} */}
         </div>
       </main>
     </div>

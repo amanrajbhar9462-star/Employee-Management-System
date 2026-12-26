@@ -59,7 +59,8 @@ const Login = ({ onLogin, onForgotPassword }) => {
           <p>Employee Management System</p>
         </div>
 
-        <h2>Welcome Back!</h2>
+        {/* <h2>Welcome Back!</h2> */}
+        <h2>Welcome Back, {adminName || "Admin"}!</h2>
         <p>Please login to your account</p>
 
         <form onSubmit={handleLogin}>

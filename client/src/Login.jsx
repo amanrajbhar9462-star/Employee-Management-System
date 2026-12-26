@@ -33,7 +33,7 @@ const Login = ({ onLogin, onForgotPassword }) => {
       }
 
       // alert("Login Successful!");
-      onLogin();
+      onLogin(data.admin);
     } catch (error) {
       console.log("Login Error:", error);
       alert("Server Connection Failed");
@@ -78,9 +78,9 @@ const Login = ({ onLogin, onForgotPassword }) => {
               {showPassword ? <EyeOff /> : <Eye />}
             </span>
           </div>
-          <p className="forgot-password" onClick={onForgotPassword}>
+          {/* <p className="forgot-password" onClick={onForgotPassword}>
             Forgot Password?
-          </p>
+          </p> */}
           <button type="submit">Login</button>
         </form>
       </div>

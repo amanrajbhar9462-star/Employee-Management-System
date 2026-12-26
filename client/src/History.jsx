@@ -33,11 +33,17 @@ const History = () => {
 
               <td>
                 {item.employee_name && (
+                  // <button
+                  //   className="history-id"
+                  //   onClick={() => setSelectedHistory(item)}
+                  // >
+                  //   {item.employee_name}
+                  // </button>
                   <button
                     className="history-id"
                     onClick={() => setSelectedHistory(item)}
                   >
-                    {item.employee_name}
+                    {item.employee_name || item.description || item.action}
                   </button>
                 )}
               </td>

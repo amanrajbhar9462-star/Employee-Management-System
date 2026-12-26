@@ -29,38 +29,78 @@ app.use(
 
 app.options(/.*/, cors());
 app.use(express.json());
-
-// Safe activity logger (table ready hone par DB insert enable kar sakte hain)
+// SAVE ACTIVITY HISTORY
 const saveActivity = (adminEmail, action, description, employee = {}) => {
-  // Agar history table active ho to uncomment karke use karein:
-  // const sql = `
-  //   INSERT INTO history
-  //   (
-  //     admin_email, action, description, employee_id, employee_name,
-  //     employee_email, employee_mobile, employee_department,
-  //     employee_salary, employee_status
-  //   )
-  //   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  // `;
-  // db.query(
-  //   sql,
-  //   [
-  //     adminEmail || null,
-  //     action,
-  //     description,
-  //     employee.id || null,
-  //     employee.name || null,
-  //     employee.email || null,
-  //     employee.mobile || null,
-  //     employee.department || null,
-  //     employee.salary || null,
-  //     employee.status || null,
-  //   ],
-  //   (err) => {
-  //     if (err) console.error("Activity History Error:", err.message);
-  //   },
-  // );
+  const sql = `
+    INSERT INTO histroy
+    (
+      admin_email,
+      action,
+      description,
+      employee_id,
+      employee_name,
+      employee_email,
+      employee_mobile,
+      employee_department,
+      employee_salary,
+      employee_status,
+      created_Date
+    )
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())
+  `;
+
+  db.query(
+    sql,
+    [
+      adminEmail || null,
+      action,
+      description,
+      employee.id ?? null,
+      employee.full_name ?? employee.name ?? null,
+      employee.admin_email ?? employee.email ?? null,
+      employee.mobile ?? null,
+      employee.department ?? null,
+      employee.salary ?? null,
+      employee.status ?? employee.employeeStatus ?? null,
+    ],
+    (err) => {
+      if (err) {
+        console.error("Activity History Error:", err.message);
+      }
+    },
+  );
 };
+// Safe activity logger (table ready hone par DB insert enable kar sakte hain)
+// const saveActivity = (adminEmail, action, description, employee = {}) => {
+// Agar history table active ho to uncomment karke use karein:
+// const sql = `
+//   INSERT INTO history
+//   (
+//     admin_email, action, description, employee_id, employee_name,
+//     employee_email, employee_mobile, employee_department,
+//     employee_salary, employee_status
+//   )
+//   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+// `;
+// db.query(
+//   sql,
+//   [
+//     adminEmail || null,
+//     action,
+//     description,
+//     employee.id || null,
+//     employee.name || null,
+//     employee.email || null,
+//     employee.mobile || null,
+//     employee.department || null,
+//     employee.salary || null,
+//     employee.status || null,
+//   ],
+//   (err) => {
+//     if (err) console.error("Activity History Error:", err.message);
+//   },
+// );
+// };
 
 // HEALTH CHECK
 app.get("/", (req, res) => {
@@ -199,6 +239,23 @@ app.post("/api/admin/logout", (req, res) => {
   });
 });
 
+// GET ACTIVITY HISTORY
+app.get("/api/history", (req, res) => {
+  const sql = `
+    SELECT *
+    FROM histroy
+    ORDER BY created_Date DESC
+  `;
+
+  db.query(sql, (err, result) => {
+    if (err) {
+      console.error("History Fetch Error:", err.message);
+      return res.status(500).json({ message: err.message });
+    }
+
+    return res.json(result);
+  });
+});
 // GET ALL EMPLOYEES
 app.get("/api/employees", (req, res) => {
   const sql = "SELECT * FROM employee";
@@ -291,7 +348,7 @@ app.post("/api/employee", (req, res) => {
         mobile: phone,
         department,
         salary,
-        employeeStatus,
+        status: employeeStatus,,
       });
 
       return res.status(201).json({
@@ -331,10 +388,10 @@ app.put("/api/employees/:id", (req, res) => {
         return res.status(404).json({ message: "Employee not found" });
       }
 
-      saveActivity(null, "UPDATE", `${name} employee updated`, {
+      saveActivity(null, "UPDATE", `${full_name} employee updated`, {
         id,
         full_name,
-        email,
+        admin_email,
         mobile,
         department,
         salary,
@@ -369,7 +426,7 @@ app.delete("/api/employees/:id", (req, res) => {
       saveActivity(
         null,
         "DELETE",
-        `${employee.name} employee deleted`,
+        `${employee.full_name} employee deleted`,
         employee,
       );
 

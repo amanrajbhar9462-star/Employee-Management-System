@@ -115,13 +115,6 @@
 }
 
 @media (max-width: 480px) {
-  .search-box {
-    width: 80%;
-    margin-left: 20%;
-    padding: 15px 12px;
-    box-sizing: border-box;
-  }
-
   .search-employee-card {
     position: relative;
     width: 70%;
@@ -147,7 +140,7 @@
 
 @media (max-width: 768px) {
   .search-box {
-    width: 60%;
+    width: 90%;
     padding: 8px 5px;
     flex: none;
   }

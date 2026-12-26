@@ -28,7 +28,7 @@ const History = () => {
           <tr>
             <th className="desktop-column">Admin Email</th>
 
-            <th className="me">Activity & Name</th>
+            <th>Activity & Name</th>
             <th>Date & Time</th>
           </tr>
         </thead>

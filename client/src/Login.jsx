@@ -91,7 +91,7 @@ const Login = ({ onLogin }) => {
           </div>
 
           <button type="submit">Login</button>
-          <p> DEMO :amarajbahr@gmail.com / aman45</p>
+          <p> DEMO :a@gmail.com / 12345678</p>
         </form>
       </div>
     </div>

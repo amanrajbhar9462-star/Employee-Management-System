@@ -112,7 +112,7 @@ const EmployeeTable = ({ search, department, status = "all" }) => {
     );
 
     if (!confirmDelete) return;
-
+    //DELETE Request
     try {
       const response = await fetch(
         `https://employee-management-system-is7u.onrender.com/api/employees/${id}`,

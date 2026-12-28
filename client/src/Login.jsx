@@ -3,7 +3,7 @@ import { Eye, EyeOff, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import "./Login.css";
 
-const Login = ({ onLogin, onForgotPassword }) => {
+const Login = ({ onLogin }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -91,6 +91,7 @@ const Login = ({ onLogin, onForgotPassword }) => {
           </div>
 
           <button type="submit">Login</button>
+          <p> DEMO :amarajbahr@gmail.com / aman45</p>
         </form>
       </div>
     </div>
